@@ -1,0 +1,1 @@
+{"description":"Single-file interactive AI portfolio with an in-browser RAG digital twin (Piyush Jain).","engines":{"node":">=18"},"name":"interactive-ai-portfolio","private":true,"scripts":{"serve":"python3 -m http.server 8000","test":"node --test tests/*.test.js"},"version":"1.0.0"}
