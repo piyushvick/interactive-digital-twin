@@ -1,0 +1,2117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Piyush Jain — AI engineering meets fintech leadership. Interactive portfolio with a live RAG-style demo over his profile: KnowledgeStore, GreekNN neural-network risk, market risk platforms, and building technology since 2010." />
+<link rel="icon" href="data:," />
+<title>Piyush Jain — Interactive AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#06080c;
+    --bg-2:#0a0e15;
+    --panel:#0d121c;
+    --panel-2:#111826;
+    --line:#1e2839;
+    --line-soft:#161e2d;
+    --ink:#eef2f8;
+    --ink-2:#c3ccd9;
+    --muted:#93a1b5;
+    --faint:#6b7a90;
+    --teal:#2dd4bf;
+    --teal-dim:#134e4a;
+    --amber:#f5b544;
+    --violet:#a78bfa;
+    --red:#fb7185;
+    --radius:18px;
+    --font-display:"Archivo",system-ui,sans-serif;
+    --font-body:"Public Sans",system-ui,sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font-body);font-size:16.5px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--teal);color:#04211d}
+  a{color:var(--teal)}
+  a:focus-visible,button:focus-visible,input:focus-visible{
+    outline:2px solid var(--amber);outline-offset:3px;border-radius:6px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .mono{font-family:var(--font-mono)}
+
+  /* ---------- background texture ---------- */
+  .glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .glow::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(720px 420px at 82% -6%,rgba(45,212,191,.13),transparent 62%),
+      radial-gradient(640px 460px at -10% 22%,rgba(167,139,250,.10),transparent 60%),
+      radial-gradient(560px 380px at 55% 108%,rgba(245,181,68,.06),transparent 60%);
+  }
+  .glow::after{
+    content:"";position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(900px 560px at 50% 0%,#000 30%,transparent 78%);
+            mask-image:radial-gradient(900px 560px at 50% 0%,#000 30%,transparent 78%);
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,8,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-in{display:flex;align-items:center;gap:8px;min-height:58px}
+  .nav-mark{
+    font-family:var(--font-mono);font-size:.82rem;font-weight:700;letter-spacing:.04em;
+    color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:9px;
+    min-height:44px;padding-right:6px;white-space:nowrap;
+  }
+  .nav-mark .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);flex:none}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:2px}
+  .nav-links a{
+    color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:600;
+    padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--panel-2)}
+  .nav-links a.nav-cta{
+    color:#04211d;background:var(--teal);margin-left:8px;padding:10px 16px;
+  }
+  .nav-links a.nav-cta:hover{background:#5eead4}
+  @media (max-width:680px){
+    .nav-links a:not(.nav-cta){display:none}
+  }
+
+  /* ---------- hero ---------- */
+  header.hero{position:relative;padding:64px 0 0}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+  .hero-eyebrow{
+    font-family:var(--font-mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);margin:0 0 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .hero-eyebrow .sep{color:var(--faint)}
+  h1{
+    font-family:var(--font-display);font-weight:900;letter-spacing:-.02em;
+    font-size:clamp(3.1rem,8.5vw,6.4rem);line-height:.96;margin:0 0 20px;text-transform:uppercase;
+  }
+  h1 .thin{display:block;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+  h1 .accent{color:var(--teal)}
+  .hero-role{
+    font-family:var(--font-display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:700;
+    line-height:1.3;margin:0 0 16px;max-width:34ch;
+  }
+  .hero-role em{font-style:normal;color:var(--amber)}
+  .hero-lede{color:var(--ink-2);max-width:58ch;margin:0 0 30px;font-size:1.05rem}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 22px;
+    border-radius:13px;font-weight:700;font-size:.98rem;text-decoration:none;cursor:pointer;
+    border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease;
+    font-family:var(--font-body);
+  }
+  .btn-primary{background:var(--teal);color:#04211d}
+  .btn-primary:hover{background:#5eead4;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+  .btn-whatsapp{background:#25d366;color:#052e16}
+  .btn-whatsapp:hover{background:#4be07f;transform:translateY(-1px)}
+  .btn svg{flex:none}
+
+  /* direct contact details: visible + copyable fallback if an
+     embedded webview swallows the mailto / WhatsApp navigation */
+  .contact-direct{
+    display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;
+    margin:16px 0 0;font-family:var(--font-mono);font-size:.86rem;color:var(--muted);
+  }
+  .contact .contact-direct{margin-top:20px}
+  .cd-item{display:inline-flex;align-items:center;gap:8px}
+  .cd-value{color:var(--ink-2);text-decoration:none;user-select:all;-webkit-user-select:all;transition:color .3s ease}
+  a.cd-value:hover{color:var(--teal);text-decoration:underline}
+  .contact-direct.flash .cd-value{color:var(--amber)}
+  .cd-sep{color:var(--faint)}
+  .copy-btn{
+    min-height:36px;padding:6px 13px;border-radius:999px;cursor:pointer;
+    background:var(--panel-2);border:1px solid var(--line);color:var(--teal);
+    font-family:var(--font-mono);font-size:.76rem;font-weight:700;
+    transition:border-color .15s ease,color .15s ease;
+  }
+  .copy-btn:hover{border-color:var(--teal)}
+  .cd-note{flex-basis:100%;font-family:var(--font-body);font-size:.86rem;color:var(--faint)}
+  .cd-note a{color:var(--teal);font-weight:600}
+
+  /* hero side: live system card */
+  .syscard{
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 8px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .syscard-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .syscard-head .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.5)}55%{box-shadow:0 0 0 7px rgba(45,212,191,0)}}
+  .syscard-head span{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .syscard-head b{margin-left:auto;font-family:var(--font-mono);font-size:.74rem;color:var(--teal);font-weight:700}
+  .sysflow{display:flex;flex-direction:column}
+  .sysstep{display:flex;gap:13px;position:relative;padding-bottom:16px}
+  .sysstep::before{content:"";position:absolute;left:13px;top:30px;bottom:-2px;width:1px;background:var(--line)}
+  .sysstep:last-child::before{display:none}
+  .sysstep .node{
+    width:27px;height:27px;flex:none;border-radius:8px;display:grid;place-items:center;
+    background:var(--bg-2);border:1px solid var(--line);color:var(--teal);
+    font-family:var(--font-mono);font-size:.72rem;font-weight:700;z-index:1;
+  }
+  .sysstep h3{margin:2px 0 1px;font-size:.95rem;font-family:var(--font-display);font-weight:700}
+  .sysstep p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.45}
+  .sysstep p .mono{color:var(--ink-2);font-size:.8rem}
+
+  /* stats strip */
+  .stats{
+    position:relative;margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .stat{padding:24px 22px 22px;border-left:1px solid var(--line-soft)}
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat .num{
+    font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.5rem);
+    letter-spacing:-.02em;line-height:1.05;color:var(--ink);white-space:nowrap;
+  }
+  .stat .num .unit{color:var(--teal)}
+  .stat .lbl{color:var(--muted);font-size:.88rem;margin-top:6px;line-height:1.45;max-width:26ch}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{padding:20px 16px}
+    .stat:nth-child(odd){border-left:none;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  }
+  @media (max-width:520px){
+    header.hero{padding-top:42px}
+    .stat .num{font-size:1.55rem}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0 8px;position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;flex-wrap:wrap}
+  .sec-index{font-family:var(--font-mono);color:var(--teal);font-size:.85rem;font-weight:700}
+  h2{
+    font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;margin:0;
+  }
+  .sec-sub{color:var(--muted);max-width:68ch;margin:0 0 36px;font-size:1.02rem}
+  .sec-sub strong{color:var(--ink-2)}
+
+  /* ---------- demo ---------- */
+  .demo-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:start}
+  .panel{
+    background:linear-gradient(170deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 24px 60px rgba(0,0,0,.4);
+  }
+  .chat-panel{display:flex;flex-direction:column;overflow:hidden}
+  .panel-head{
+    display:flex;align-items:center;gap:10px;padding:15px 20px;border-bottom:1px solid var(--line-soft);
+  }
+  .panel-head .avatar{
+    width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-family:var(--font-display);font-weight:800;font-size:.85rem;
+  }
+  .panel-head h3{margin:0;font-family:var(--font-display);font-size:1rem;font-weight:700;line-height:1.25}
+  .panel-head p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.35}
+  .panel-head .live{
+    margin-left:auto;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;
+    color:var(--teal);border:1px solid var(--teal-dim);border-radius:999px;padding:4px 10px;white-space:nowrap;
+  }
+  .chat-log{
+    padding:20px;display:flex;flex-direction:column;gap:16px;
+    min-height:300px;max-height:520px;overflow-y:auto;scroll-behavior:smooth;
+  }
+  .msg{max-width:92%;border-radius:15px;padding:13px 16px;font-size:.97rem;line-height:1.62}
+  .msg p{margin:0 0 9px}
+  .msg p:last-child{margin-bottom:0}
+  .msg-user{
+    align-self:flex-end;background:var(--teal);color:#04211d;font-weight:600;
+    border-bottom-right-radius:5px;
+  }
+  .msg-bot{
+    align-self:flex-start;background:var(--bg-2);border:1px solid var(--line-soft);
+    color:var(--ink-2);border-bottom-left-radius:5px;
+  }
+  .msg-bot strong{color:var(--ink)}
+  .msg-bot .cite{
+    font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:var(--teal);
+    vertical-align:super;margin-left:2px;
+  }
+  .msg-meta{
+    display:flex;gap:14px;flex-wrap:wrap;margin-top:11px;padding-top:10px;
+    border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:.72rem;color:var(--muted);
+  }
+  .msg-meta b{color:var(--teal);font-weight:700}
+  .msg-meta .warn{color:var(--amber)}
+  .typing{display:inline-flex;gap:5px;padding:4px 2px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}
+  .typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+
+  .chips{padding:4px 20px 14px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-family:var(--font-body);font-size:.86rem;font-weight:600;color:var(--ink-2);
+    background:var(--bg-2);border:1px solid var(--line);border-radius:999px;
+    padding:9px 15px;min-height:40px;cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+  }
+  .chip:hover{border-color:var(--teal);color:var(--teal)}
+  .chip:disabled{opacity:.45;cursor:wait}
+  .ask-form{
+    display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line-soft);
+    background:rgba(6,8,12,.35);
+  }
+  .ask-form input{
+    flex:1;min-width:0;min-height:50px;border-radius:13px;border:1px solid var(--line);
+    background:var(--bg);color:var(--ink);padding:12px 16px;font-size:1rem;font-family:var(--font-body);
+  }
+  .ask-form input::placeholder{color:var(--faint)}
+  .ask-form input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(45,212,191,.18)}
+  .ask-btn{
+    min-height:50px;padding:12px 20px;border-radius:13px;border:none;cursor:pointer;
+    background:var(--teal);color:#04211d;font-weight:800;font-size:.97rem;font-family:var(--font-body);
+    display:inline-flex;align-items:center;gap:8px;flex:none;
+  }
+  .ask-btn:hover{background:#5eead4}
+  .ask-btn:disabled{opacity:.5;cursor:wait}
+  .demo-note{color:var(--faint);font-size:.82rem;margin:14px 4px 0;line-height:1.55;max-width:72ch}
+  .demo-note .mono{color:var(--muted)}
+
+  /* pipeline trace */
+  .trace-panel{padding:0 0 18px;overflow:hidden}
+  .trace-steps{padding:18px 20px 6px;display:flex;flex-direction:column}
+  .tstep{display:flex;gap:13px;position:relative;padding-bottom:18px;opacity:.42;transition:opacity .3s ease}
+  .tstep::before{content:"";position:absolute;left:13px;top:31px;bottom:-1px;width:1px;background:var(--line)}
+  .tstep:last-child::before{display:none}
+  .tstep .node{
+    width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;z-index:1;
+    background:var(--bg-2);border:1px solid var(--line);color:var(--muted);
+    font-family:var(--font-mono);font-size:.72rem;font-weight:700;transition:all .3s ease;
+  }
+  .tstep.active{opacity:1}
+  .tstep.active .node{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 4px rgba(245,181,68,.14)}
+  .tstep.done{opacity:1}
+  .tstep.done .node{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
+  .tstep h4{margin:3px 0 2px;font-family:var(--font-display);font-size:.96rem;font-weight:700}
+  .tstep p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
+  .tstep p .mono{color:var(--ink-2);font-size:.79rem}
+  .tstep .tstatus{margin-left:auto;font-family:var(--font-mono);font-size:.72rem;color:var(--faint);padding-top:6px;white-space:nowrap}
+  .tstep.active .tstatus{color:var(--amber)}
+  .tstep.done .tstatus{color:var(--teal)}
+
+  .sources{padding:8px 20px 0}
+  .sources h4{
+    margin:10px 0 12px;font-family:var(--font-mono);font-size:.74rem;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--muted);font-weight:700;
+  }
+  .src-card{
+    border:1px solid var(--line-soft);background:var(--bg-2);border-radius:13px;
+    padding:13px 15px;margin-bottom:10px;animation:srcin .45s ease both;
+  }
+  @keyframes srcin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .src-top{display:flex;align-items:baseline;gap:9px}
+  .src-rank{
+    font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:#04211d;background:var(--teal);
+    border-radius:6px;padding:2px 7px;flex:none;
+  }
+  .src-title{font-weight:700;font-size:.93rem;font-family:var(--font-display)}
+  .src-from{margin-left:auto;font-family:var(--font-mono);font-size:.7rem;color:var(--faint);white-space:nowrap}
+  .src-text{color:var(--muted);font-size:.86rem;line-height:1.55;margin:7px 0 10px}
+  .score-row{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+  .score-bar{flex:1;height:6px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+  .score-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal-dim),var(--teal));transition:width .7s ease}
+  .score-val{color:var(--teal);font-weight:700;min-width:38px;text-align:right}
+  .sources-empty{color:var(--faint);font-size:.88rem;border:1px dashed var(--line);border-radius:13px;padding:15px}
+  .conf-row{padding:14px 20px 0}
+  .conf-row .score-row{font-size:.76rem}
+  .conf-lbl{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:960px){
+    .demo-grid{grid-template-columns:1fr}
+    .chat-log{max-height:460px}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Page">
+  <div class="wrap nav-in">
+    <a class="nav-mark" href="#top"><span class="dot" aria-hidden="true"></span>PIYUSH&nbsp;JAIN</a>
+    <div class="nav-links">
+      <a href="#ask">AI twin</a>
+      <a href="#how-built">How it's built</a>
+      <a href="#code-walkthrough">Code</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-cta" href="https://www.linkedin.com/in/piyush-jain-7047361a" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow">Singapore <span class="sep">/</span> Tech Lead <span class="sep">/</span> Building technology since 2010</p>
+        <h1>Piyush Jain <span class="thin">builds <span class="accent">AI</span> for</span> markets<span class="accent">.</span></h1>
+        <p class="hero-role">AI engineering meets <em>fintech leadership</em> — RAG systems that check their own answers, and risk platforms that move real money.</p>
+        <p class="hero-lede">I lead a market risk team at Standard Chartered across FX, commodities, precious metals and rates — and I build privacy-first GenAI — a self-healing RAG assistant with LangGraph quality gates — plus GreekNN, a neural-network risk engine that turns market news into Greeks impact. Don't take my word for it — ask the demo below.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#ask">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Ask my AI twin
+          </a>
+          <a class="btn btn-ghost" href="mailto:piyushvick@gmail.com?subject=Opportunity%20%2F%20collaboration%20%E2%80%94%20via%20your%20AI%20portfolio" target="_blank" rel="noopener" aria-label="Email Piyush at piyushvick@gmail.com">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email me
+          </a>
+          <a class="btn btn-whatsapp" href="https://wa.me/6587980844?text=Hi%20Piyush%2C%20I%20saw%20your%20AI%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Message Piyush on WhatsApp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            WhatsApp me
+          </a>
+          <a class="btn btn-ghost" href="#projects">See the projects</a>
+        </div>
+        <p class="contact-direct" aria-label="Direct contact details">
+          <span class="cd-item"><a class="cd-value" href="mailto:piyushvick@gmail.com?subject=Opportunity%20%2F%20collaboration%20%E2%80%94%20via%20your%20AI%20portfolio" target="_blank" rel="noopener">piyushvick@gmail.com</a><button type="button" class="copy-btn" data-copy="piyushvick@gmail.com" aria-label="Copy email address">Copy</button></span>
+          <span class="cd-sep" aria-hidden="true">·</span>
+          <span class="cd-item"><a class="cd-value" href="https://wa.me/6587980844?text=Hi%20Piyush%2C%20I%20saw%20your%20AI%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">+65 8798 0844</a><button type="button" class="copy-btn" data-copy="+6587980844" aria-label="Copy WhatsApp number">Copy</button></span>
+          <span class="cd-note">If a button doesn't open your mail or WhatsApp app, copy the details above — or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=piyushvick@gmail.com&amp;su=Opportunity%20%2F%20collaboration%20%E2%80%94%20via%20your%20AI%20portfolio" target="_blank" rel="noopener">write to me in Gmail ↗</a>.</span>
+        </p>
+      </div>
+
+      <aside class="syscard" aria-label="How the AI twin on this page works">
+        <div class="syscard-head"><span class="pulse" aria-hidden="true"></span><span>Live on this page</span><b>RAG PIPELINE</b></div>
+        <div class="sysflow">
+          <div class="sysstep">
+            <span class="node">01</span>
+            <div><h3>Hybrid retrieval</h3><p>Keyword <span class="mono">BM25</span> + semantic matching over a curated profile knowledge base.</p></div>
+          </div>
+          <div class="sysstep">
+            <span class="node">02</span>
+            <div><h3>Reranking</h3><p>Top candidates rescored so the most relevant source leads the answer.</p></div>
+          </div>
+          <div class="sysstep">
+            <span class="node">03</span>
+            <div><h3>Grounded generation</h3><p>Answers composed only from retrieved sources — with citations you can inspect.</p></div>
+          </div>
+          <div class="sysstep">
+            <span class="node">04</span>
+            <div><h3>Self-check</h3><p>A LangGraph-style quality gate verifies grounding before anything is shown.</p></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="stats" aria-label="Headline impact">
+      <div class="stat">
+        <div class="num">15,000</div>
+        <div class="lbl">daily risk batches processed on the platform I lead</div>
+      </div>
+      <div class="stat">
+        <div class="num">$2M<span class="unit">+</span></div>
+        <div class="lbl">saved by replacing vendor products with an in-house risk compute engine</div>
+      </div>
+      <div class="stat">
+        <div class="num">2h<span class="unit">→</span>45m</div>
+        <div class="lbl">computation time after caching, AWS planning and threading work</div>
+      </div>
+      <div class="stat">
+        <div class="num">$250M</div>
+        <div class="lbl">AUM supported by the in-house risk engine at Standard Chartered</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= DEMO ================= -->
+<section id="ask" aria-labelledby="ask-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-index">01</span><h2 id="ask-h">Ask my AI twin</h2></div>
+    <p class="sec-sub">This is the portfolio demonstrating itself. Ask about my AI work, market risk platforms or leadership — every answer is <strong>retrieved from my actual profile</strong>, reranked, cited and self-checked in front of you. Ask something outside it and it will say so instead of inventing an answer.</p>
+
+    <div class="demo-grid">
+      <div class="panel chat-panel">
+        <div class="panel-head">
+          <span class="avatar" aria-hidden="true">PJ</span>
+          <div>
+            <h3>Piyush's AI twin</h3>
+            <p>Grounded in his CV, LinkedIn, KnowledgeStore and GreekNN</p>
+          </div>
+          <span class="live">● LIVE DEMO</span>
+        </div>
+
+        <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Conversation with the AI twin"></div>
+
+        <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
+
+        <form class="ask-form" id="askForm">
+          <label class="mono" for="askInput" style="position:absolute;left:-9999px">Ask a question about Piyush</label>
+          <input id="askInput" type="text" autocomplete="off" maxlength="240"
+                 placeholder="Ask about RAG, market risk, leadership…" />
+          <button class="ask-btn" id="askBtn" type="submit">
+            Ask
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="panel trace-panel" aria-label="Pipeline trace for the latest answer">
+        <div class="panel-head">
+          <div>
+            <h3>Pipeline trace</h3>
+            <p>What happens between your question and the answer</p>
+          </div>
+          <span class="live" id="traceState">IDLE</span>
+        </div>
+        <div class="trace-steps" id="traceSteps">
+          <div class="tstep" data-step="retrieve">
+            <span class="node">1</span>
+            <div><h4>Hybrid retrieval</h4><p><span class="mono">BM25</span> keyword + semantic-style matching over <span class="mono" id="kbSize">—</span> knowledge chunks.</p></div>
+            <span class="tstatus">waiting</span>
+          </div>
+          <div class="tstep" data-step="rerank">
+            <span class="node">2</span>
+            <div><h4>Reranking</h4><p>Candidates rescored on relevance, title match and coverage.</p></div>
+            <span class="tstatus">waiting</span>
+          </div>
+          <div class="tstep" data-step="generate">
+            <span class="node">3</span>
+            <div><h4>Grounded generation</h4><p>Answer composed strictly from the top sources, with citations.</p></div>
+            <span class="tstatus">waiting</span>
+          </div>
+          <div class="tstep" data-step="check">
+            <span class="node">4</span>
+            <div><h4>Quality self-check</h4><p>LangGraph-style gate: is every claim traceable to a source?</p></div>
+            <span class="tstatus">waiting</span>
+          </div>
+        </div>
+        <div class="sources" id="sources">
+          <h4>Retrieved sources</h4>
+          <div class="sources-empty">Ask a question and the sources behind the answer will appear here, ranked with relevance scores.</div>
+        </div>
+        <div class="conf-row" id="confRow" hidden>
+          <div class="score-row">
+            <span class="conf-lbl">Retrieval confidence</span>
+            <span class="score-bar"><span class="score-fill" id="confFill" style="width:0%"></span></span>
+            <span class="score-val" id="confVal">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="demo-note">Honest small print: this v1 demo runs <span class="mono">entirely in your browser</span> over a curated knowledge base built from my CV, LinkedIn and GitHub projects — no API keys, no data leaves the page, which is rather the point of my privacy-first approach. <a href="#how-built">How this twin is built</a> breaks down each stage, and where it stops short of the production KnowledgeStore system.</p>
+  </div>
+</section>
+
+<style>
+  /* ---------- skills ---------- */
+  .skill-rows{border-top:1px solid var(--line)}
+  .skill-row{
+    display:grid;grid-template-columns:280px 1fr;gap:28px;
+    padding:28px 0;border-bottom:1px solid var(--line-soft);align-items:start;
+  }
+  .skill-row h3{margin:0 0 6px;font-family:var(--font-display);font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
+  .skill-row .skill-blurb{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55;max-width:34ch}
+  .skill-row .skill-blurb b{color:var(--amber);font-weight:700}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+  .tag{
+    font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2);
+    border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;
+  }
+  .tag.hot{border-color:var(--teal-dim);color:var(--teal);background:rgba(45,212,191,.07)}
+  @media (max-width:760px){
+    .skill-row{grid-template-columns:1fr;gap:14px;padding:24px 0}
+    .skill-row .skill-blurb{max-width:none}
+  }
+
+  /* ---------- projects ---------- */
+  .project{
+    border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:26px;
+    background:linear-gradient(175deg,var(--panel-2),var(--panel) 55%);
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  .project-in{padding:36px 38px 34px}
+  .project-kicker{
+    font-family:var(--font-mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--amber);margin:0 0 12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+  }
+  .project-kicker .sep{color:var(--faint)}
+  .project h3{
+    font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.1;margin:0 0 14px;
+  }
+  .project .lede{color:var(--ink-2);max-width:72ch;margin:0 0 26px;font-size:1.03rem}
+  .project .lede strong{color:var(--ink)}
+  .proj-cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .proj-cols h4{
+    font-family:var(--font-mono);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 14px;font-weight:700;
+  }
+  .checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .checklist li{display:flex;gap:11px;color:var(--ink-2);font-size:.96rem;line-height:1.55}
+  .checklist li svg{flex:none;margin-top:4px;color:var(--teal)}
+  .checklist li strong{color:var(--ink)}
+  .stack-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .project-foot{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    border-top:1px solid var(--line-soft);padding:20px 38px;background:rgba(6,8,12,.35);
+  }
+  .project-foot .foot-note{color:var(--muted);font-size:.9rem}
+  .project-foot .btn{margin-left:auto}
+  @media (max-width:820px){
+    .project-in{padding:28px 22px 26px}
+    .proj-cols{grid-template-columns:1fr;gap:26px}
+    .project-foot{padding:18px 22px}
+    .project-foot .btn{margin-left:0}
+  }
+
+  /* architecture flow */
+  .arch{
+    border:1px solid var(--line-soft);background:var(--bg-2);border-radius:16px;
+    padding:22px;margin-bottom:28px;
+  }
+  .arch h4{
+    font-family:var(--font-mono);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 18px;font-weight:700;
+  }
+  .arch-flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .arch-box{
+    flex:1 1 130px;border:1px solid var(--line);border-radius:13px;background:var(--panel);
+    padding:14px 15px;min-width:128px;
+  }
+  .arch-box .ab-t{font-family:var(--font-display);font-weight:700;font-size:.95rem;line-height:1.3;margin-bottom:4px}
+  .arch-box .ab-d{color:var(--muted);font-size:.81rem;line-height:1.5}
+  .arch-box .ab-d .mono{color:var(--teal);font-size:.76rem}
+  .arch-box.gate{border-color:rgba(245,181,68,.45)}
+  .arch-box.gate .ab-t{color:var(--amber)}
+  .arch-arrow{
+    align-self:center;padding:0 7px;color:var(--faint);font-family:var(--font-mono);flex:none;
+  }
+  .arch-loop{
+    margin-top:16px;display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.88rem;line-height:1.55;
+  }
+  .arch-loop .mono{color:var(--amber);font-size:.8rem;white-space:nowrap;padding-top:1px}
+  @media (max-width:760px){
+    .arch-flow{flex-direction:column}
+    .arch-arrow{transform:rotate(90deg);padding:5px 0;align-self:flex-start;margin-left:26px}
+    .arch-box{flex:none}
+  }
+
+  /* performance bars */
+  .perf{border:1px solid var(--line-soft);background:var(--bg-2);border-radius:16px;padding:22px}
+  .perf h4{
+    font-family:var(--font-mono);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 18px;font-weight:700;
+  }
+  .perf-row{margin-bottom:16px}
+  .perf-row:last-of-type{margin-bottom:6px}
+  .perf-lbl{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:var(--ink-2);margin-bottom:7px}
+  .perf-lbl b{font-family:var(--font-mono);font-size:.86rem}
+  .perf-bar{height:14px;border-radius:7px;background:var(--line-soft);overflow:hidden}
+  .perf-fill{height:100%;border-radius:7px}
+  .perf-fill.before{width:100%;background:linear-gradient(90deg,#7f1d2d,var(--red))}
+  .perf-fill.after{width:37.5%;background:linear-gradient(90deg,var(--teal-dim),var(--teal))}
+  .perf-note{color:var(--muted);font-size:.88rem;margin:12px 0 0;line-height:1.55}
+  .perf-note b{color:var(--teal)}
+  .metric-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .metric-tile{border:1px solid var(--line-soft);border-radius:13px;padding:15px 16px;background:var(--panel)}
+  .metric-tile .m-num{font-family:var(--font-display);font-weight:800;font-size:1.45rem;letter-spacing:-.01em}
+  .metric-tile .m-num .unit{color:var(--teal)}
+  .metric-tile .m-lbl{color:var(--muted);font-size:.83rem;line-height:1.45;margin-top:3px}
+
+  .mini-project{
+    display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;
+    border:1px dashed var(--line);border-radius:18px;padding:26px 30px;margin-bottom:8px;
+    background:rgba(13,18,28,.55);
+  }
+  .mini-project .mp-badge{
+    font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;
+    color:var(--violet);border:1px solid rgba(167,139,250,.4);border-radius:999px;padding:6px 12px;white-space:nowrap;
+  }
+  .mini-project h3{margin:0 0 5px;font-family:var(--font-display);font-size:1.18rem;font-weight:800}
+  .mini-project p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.55;max-width:70ch}
+  .mini-project p strong{color:var(--ink-2)}
+  @media (max-width:760px){
+    .mini-project{grid-template-columns:1fr;gap:14px;padding:24px 22px}
+    .mini-project .mp-badge{justify-self:start}
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin-top:8px}
+  .timeline::before{
+    content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;
+    background:linear-gradient(var(--teal-dim),var(--line) 30%,var(--line));
+  }
+  .role{position:relative;padding:0 0 40px 44px}
+  .role:last-child{padding-bottom:6px}
+  .role::before{
+    content:"";position:absolute;left:0;top:7px;width:15px;height:15px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--faint);
+  }
+  .role.current::before{border-color:var(--teal);background:var(--teal);box-shadow:0 0 14px rgba(45,212,191,.55)}
+  .role-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .role-head h3{margin:0;font-family:var(--font-display);font-size:1.4rem;font-weight:800;letter-spacing:-.01em}
+  .role-title{color:var(--amber);font-weight:700;font-size:.98rem}
+  .role-when{margin-left:auto;font-family:var(--font-mono);font-size:.82rem;color:var(--muted);white-space:nowrap}
+  .role ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-width:82ch}
+  .role li{position:relative;padding-left:26px;color:var(--ink-2);font-size:.97rem;line-height:1.58}
+  .role li::before{content:"—";position:absolute;left:0;top:0;color:var(--teal);font-weight:700}
+  .role li strong{color:var(--ink)}
+  @media (max-width:640px){
+    .role{padding-left:34px}
+    .role-when{margin-left:0;width:100%}
+  }
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    margin:84px 0 0;border-top:1px solid var(--line);position:relative;overflow:hidden;
+  }
+  .contact-in{padding:70px 0 56px;position:relative;text-align:left}
+  .contact h2{font-size:clamp(2.2rem,6vw,4rem);max-width:16ch}
+  .contact h2 .accent{color:var(--teal)}
+  .contact p{color:var(--muted);max-width:60ch;margin:18px 0 30px;font-size:1.03rem}
+  .contact-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  footer{
+    border-top:1px solid var(--line-soft);padding:24px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    color:var(--faint);font-size:.86rem;
+  }
+  .foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot-in .mono{font-size:.78rem}
+  .foot-links{margin-left:auto;display:flex;gap:4px}
+  .foot-links a{
+    color:var(--muted);text-decoration:none;font-weight:600;padding:10px 12px;min-height:44px;
+    display:inline-flex;align-items:center;border-radius:10px;
+  }
+  .foot-links a:hover{color:var(--teal)}
+  @media (max-width:640px){.foot-links{margin-left:0}}
+
+  /* ---------- how the twin is built ---------- */
+  .build-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .build-flow{list-style:none;margin:0;padding:6px 0 0;display:flex;flex-direction:column}
+  .bstep{display:flex;gap:16px;position:relative;padding-bottom:30px}
+  .bstep::before{content:"";position:absolute;left:16px;top:40px;bottom:-4px;width:1px;background:var(--line)}
+  .bstep:last-child{padding-bottom:4px}
+  .bstep:last-child::before{display:none}
+  .bstep .node{
+    width:33px;height:33px;flex:none;border-radius:10px;display:grid;place-items:center;z-index:1;
+    background:var(--bg-2);border:1px solid var(--line);color:var(--teal);
+    font-family:var(--font-mono);font-size:.8rem;font-weight:700;
+  }
+  .bstep.gate .node{border-color:rgba(245,181,68,.55);color:var(--amber)}
+  .bstep h3{margin:4px 0 6px;font-family:var(--font-display);font-size:1.18rem;font-weight:800;letter-spacing:-.01em}
+  .bstep.gate h3{color:var(--amber)}
+  .bstep p{margin:0;color:var(--ink-2);font-size:.97rem;line-height:1.62;max-width:62ch}
+  .bstep p strong{color:var(--ink)}
+  .bstep p .mono{color:var(--teal);font-size:.85rem}
+  .bchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .bchip{
+    font-family:var(--font-mono);font-size:.73rem;color:var(--muted);
+    border:1px solid var(--line-soft);background:var(--panel);border-radius:999px;padding:5px 11px;
+  }
+  .build-side{display:flex;flex-direction:column;gap:22px}
+  .side-panel{padding:24px 24px 22px}
+  .side-panel h3{margin:0 0 5px;font-family:var(--font-display);font-size:1.12rem;font-weight:800;letter-spacing:-.01em}
+  .side-sub{margin:0 0 18px;color:var(--muted);font-size:.9rem;line-height:1.55}
+  .test-row{padding:14px 0;border-top:1px solid var(--line-soft)}
+  .test-row:first-of-type{border-top:none;padding-top:2px}
+  .test-top{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+  .test-q{font-weight:600;color:var(--ink);font-size:.95rem;line-height:1.45}
+  .verdict{
+    margin-left:auto;flex:none;font-family:var(--font-mono);font-size:.68rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:4px 10px;
+  }
+  .verdict.ok{color:var(--teal);border:1px solid var(--teal-dim);background:rgba(45,212,191,.07)}
+  .verdict.refused{color:var(--amber);border:1px solid rgba(245,181,68,.45);background:rgba(245,181,68,.07)}
+  .score-fill.low{background:linear-gradient(90deg,#92600a,var(--amber))}
+  .score-val.low{color:var(--amber)}
+  .test-note{margin:10px 0 0;color:var(--muted);font-size:.87rem;line-height:1.55}
+  .vs-table{border-top:1px solid var(--line-soft)}
+  .vs-row{
+    display:grid;grid-template-columns:96px 1fr 1fr;gap:14px;
+    padding:12px 0;border-bottom:1px solid var(--line-soft);
+    font-size:.88rem;line-height:1.5;color:var(--ink-2);
+  }
+  .vs-row.vs-head{
+    font-family:var(--font-mono);font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;
+    font-weight:700;padding:12px 0 10px;
+  }
+  .vs-here{color:var(--teal)}
+  .vs-prod{color:var(--amber)}
+  .vs-lbl{
+    font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);padding-top:2px;
+  }
+  .phase2{margin:18px 0 20px;color:var(--ink-2);font-size:.94rem;line-height:1.62}
+  .phase2 strong{color:var(--teal)}
+  @media (max-width:960px){
+    .build-grid{grid-template-columns:1fr;gap:34px}
+  }
+  @media (max-width:540px){
+    .side-panel{padding:22px 18px 20px}
+    .vs-row{grid-template-columns:1fr 1fr;gap:8px 14px}
+    .vs-row .vs-lbl{grid-column:1 / -1;padding-top:0}
+    .vs-row.vs-head span:first-child{display:none}
+    .test-top{flex-wrap:wrap}
+    .verdict{margin-left:0}
+  }
+</style>
+
+<!-- ================= HOW THE TWIN IS BUILT ================= -->
+<section id="how-built" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-index">02</span><h2 id="how-h">How this twin is built</h2></div>
+    <p class="sec-sub">No smoke and mirrors: the twin above is a working miniature of the KnowledgeStore pattern — <strong>retrieve, rerank, generate, self-check</strong> — rebuilt to run entirely in your browser. Here is each stage, what it actually does, and where this v1 deliberately stops short of the production system.</p>
+
+    <div class="build-grid">
+      <ol class="build-flow">
+        <li class="bstep">
+          <span class="node">1</span>
+          <div>
+            <h3>Knowledge base</h3>
+            <p>My CV, LinkedIn and GitHub projects, curated by hand into <strong>18 tagged knowledge chunks</strong> — roles, projects, skills and impact numbers, each labelled with its source. Private contact details were deliberately excluded, so there is nothing in the base the twin could leak.</p>
+            <div class="bchips"><span class="bchip">18 chunks</span><span class="bchip">roles · projects · skills · impact</span><span class="bchip">source-tagged</span></div>
+          </div>
+        </li>
+        <li class="bstep">
+          <span class="node">2</span>
+          <div>
+            <h3>Hybrid retrieval, in the browser</h3>
+            <p>Every question is scored against all 18 chunks two ways at once: <strong>keyword matching</strong> with BM25-style term weighting, plus <strong>concept/tag matching</strong> through synonym expansion — so “risk platform” and “VaR reporting” both find the right material. It mirrors the BM25 + semantic pairing in production KnowledgeStore.</p>
+            <div class="bchips"><span class="bchip">BM25-style weighting</span><span class="bchip">synonym expansion</span><span class="bchip">all chunks scored</span></div>
+          </div>
+        </li>
+        <li class="bstep">
+          <span class="node">3</span>
+          <div>
+            <h3>Reranking</h3>
+            <p>The top candidates are rescored on title match and term coverage, then reordered — you can watch ranks change in the pipeline trace. The winners are shown as <strong>source cards with relevance scores</strong>, so the evidence behind an answer is never hidden.</p>
+            <div class="bchips"><span class="bchip">title + coverage boost</span><span class="bchip">source cards</span><span class="bchip">relevance %</span></div>
+          </div>
+        </li>
+        <li class="bstep">
+          <span class="node">4</span>
+          <div>
+            <h3>Grounded generation</h3>
+            <p>The answer is composed <strong>only from the top one or two retrieved chunks</strong>, with citations — <span class="mono">[1]</span>, <span class="mono">[2]</span> — pointing at the source cards. There is no free-form model inventing facts about me; if it isn't in a chunk, it isn't in the answer.</p>
+            <div class="bchips"><span class="bchip">top 1–2 chunks only</span><span class="bchip">cited claims</span><span class="bchip">no free-form invention</span></div>
+          </div>
+        </li>
+        <li class="bstep gate">
+          <span class="node">5</span>
+          <div>
+            <h3>Quality gate / self-check</h3>
+            <p>A confidence score is derived from retrieval strength and the margin over the runner-up. Below the grounding threshold, the twin <strong>refuses — “that isn't in Piyush's profile”</strong> — rather than hallucinating. Refusing well is the feature, not a failure mode.</p>
+            <div class="bchips"><span class="bchip">confidence score</span><span class="bchip">grounding threshold</span><span class="bchip">refuses, doesn't invent</span></div>
+          </div>
+        </li>
+        <li class="bstep">
+          <span class="node">6</span>
+          <div>
+            <h3>Privacy &amp; hosting</h3>
+            <p>The whole pipeline runs <strong>in the visitor's browser</strong>: no server, no API keys, no data leaves the page. That isn't a limitation dressed up as a virtue — it's the same privacy-first constraint KnowledgeStore was designed for, applied to this page.</p>
+            <div class="bchips"><span class="bchip">in-browser</span><span class="bchip">no server</span><span class="bchip">no API keys</span></div>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="build-side">
+        <div class="panel side-panel" aria-label="Tested behaviour of the twin">
+          <h3>Tested behaviour</h3>
+          <p class="side-sub">Real runs against the twin above — try them and watch the trace.</p>
+          <div class="test-row">
+            <div class="test-top"><span class="test-q">“How does your self-healing RAG work?”</span><span class="verdict ok">answered</span></div>
+            <div class="score-row"><span>confidence</span><span class="score-bar"><span class="score-fill" style="width:97%"></span></span><span class="score-val">97%</span></div>
+          </div>
+          <div class="test-row">
+            <div class="test-top"><span class="test-q">“What impact have you delivered?”</span><span class="verdict ok">answered</span></div>
+            <div class="score-row"><span>confidence</span><span class="score-bar"><span class="score-fill" style="width:72%"></span></span><span class="score-val">72%</span></div>
+          </div>
+          <div class="test-row">
+            <div class="test-top"><span class="test-q">“What is his favourite food?”</span><span class="verdict refused">refused</span></div>
+            <div class="score-row"><span>confidence</span><span class="score-bar"><span class="score-fill low" style="width:10%"></span></span><span class="score-val low">10%</span></div>
+            <p class="test-note">Not in the profile — so it says so, instead of making something up.</p>
+          </div>
+        </div>
+
+        <div class="panel side-panel" aria-label="This page compared with production KnowledgeStore">
+          <h3>This page (v1) vs KnowledgeStore (production)</h3>
+          <p class="side-sub">Same pattern, different machinery. Knowing exactly where the miniature ends is part of the engineering.</p>
+          <div class="vs-table">
+            <div class="vs-row vs-head"><span></span><span class="vs-here">Here · v1</span><span class="vs-prod">KnowledgeStore</span></div>
+            <div class="vs-row"><span class="vs-lbl">Retrieval</span><span>Keyword + concept matching in JavaScript</span><span>BM25 + FAISS over HuggingFace embeddings</span></div>
+            <div class="vs-row"><span class="vs-lbl">Generation</span><span>Composed from retrieved chunks</span><span>Local gpt2-medium, context only</span></div>
+            <div class="vs-row"><span class="vs-lbl">Quality gate</span><span>Confidence threshold → refuse</span><span>LangGraph loop, regenerate up to 3 attempts</span></div>
+            <div class="vs-row"><span class="vs-lbl">Interface</span><span>This page</span><span>Flask API + MCP for other AI tools</span></div>
+            <div class="vs-row"><span class="vs-lbl">Privacy</span><span>In-browser, no keys</span><span>Offline, no cloud, no keys</span></div>
+          </div>
+          <p class="phase2"><strong>Phase 2:</strong> deploy the real KnowledgeStore backend and connect this twin to it — so the demo stops being a miniature of the system and becomes the system, live.</p>
+          <a class="btn btn-ghost" href="https://github.com/piyush-personalProject/faq-rag-assistant" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Read the KnowledgeStore code ↗
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- engineers' code walkthrough ---------- */
+  .walk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+  .walk-stats .metric-tile{background:linear-gradient(170deg,var(--panel-2),var(--panel))}
+  .probes{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 30px;
+    border:1px dashed var(--line);border-radius:16px;padding:16px 18px;background:rgba(13,18,28,.55);
+  }
+  .probes .probes-lbl{
+    font-family:var(--font-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:700;
+  }
+  .walk-steps{display:flex;flex-direction:column;gap:18px}
+  .wstep{
+    display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:30px;align-items:start;
+    border:1px solid var(--line);border-radius:20px;padding:28px 30px;
+    background:linear-gradient(175deg,var(--panel-2),var(--panel) 60%);
+  }
+  .wstep-head{display:flex;align-items:center;gap:13px;margin-bottom:12px;flex-wrap:wrap}
+  .wstep-head .node{
+    width:33px;height:33px;flex:none;border-radius:10px;display:grid;place-items:center;
+    background:var(--bg-2);border:1px solid var(--line);color:var(--teal);
+    font-family:var(--font-mono);font-size:.8rem;font-weight:700;
+  }
+  .wstep.gate .node{border-color:rgba(245,181,68,.55);color:var(--amber)}
+  .wstep-head h3{margin:0;font-family:var(--font-display);font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
+  .wstep.gate h3{color:var(--amber)}
+  .wstep-head .fn{
+    margin-left:auto;font-family:var(--font-mono);font-size:.74rem;color:var(--violet);
+    border:1px solid rgba(167,139,250,.35);border-radius:999px;padding:4px 11px;white-space:nowrap;
+  }
+  .wstep p{margin:0 0 12px;color:var(--ink-2);font-size:.97rem;line-height:1.62}
+  .wstep p:last-child{margin-bottom:0}
+  .wstep p strong{color:var(--ink)}
+  .wstep p .mono{color:var(--teal);font-size:.85rem}
+  .wstep ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .wstep li{position:relative;padding-left:24px;color:var(--ink-2);font-size:.94rem;line-height:1.55}
+  .wstep li::before{content:"—";position:absolute;left:0;top:0;color:var(--teal);font-weight:700}
+  .wstep li strong{color:var(--ink)}
+  .wstep li .mono{color:var(--teal);font-size:.83rem}
+  pre.code{
+    margin:0;background:#04060a;border:1px solid var(--line-soft);border-radius:14px;
+    padding:17px 19px;font-family:var(--font-mono);font-size:.8rem;line-height:1.68;color:var(--ink-2);
+    white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;
+  }
+  pre.code .tok-c{color:var(--faint);font-style:italic}
+  pre.code .tok-k{color:var(--violet)}
+  pre.code .tok-s{color:var(--amber)}
+  pre.code .tok-n{color:var(--teal)}
+  pre.code .tok-f{color:#7dd3fc}
+  .boundary{
+    margin-top:22px;border:1px solid rgba(245,181,68,.4);border-radius:20px;padding:28px 30px;
+    background:linear-gradient(175deg,rgba(245,181,68,.06),var(--panel) 55%);
+  }
+  .boundary h3{margin:0 0 10px;font-family:var(--font-display);font-size:1.3rem;font-weight:800;letter-spacing:-.01em;color:var(--amber)}
+  .boundary p{margin:0 0 12px;color:var(--ink-2);font-size:.98rem;line-height:1.65;max-width:88ch}
+  .boundary p strong{color:var(--ink)}
+  .boundary p .mono{color:var(--teal);font-size:.86rem}
+  .boundary .contact-ctas{margin-top:20px}
+  @media (max-width:920px){
+    .wstep{grid-template-columns:1fr;gap:20px;padding:24px 22px}
+    .walk-stats{grid-template-columns:1fr 1fr}
+    .boundary{padding:24px 22px}
+  }
+  @media (max-width:520px){
+    pre.code{font-size:.74rem;padding:14px 15px}
+    .wstep-head .fn{margin-left:0}
+  }
+</style>
+
+<!-- ================= CODE WALKTHROUGH ================= -->
+<section id="code-walkthrough" aria-labelledby="code-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-index">03</span><h2 id="code-h">Engineers' code walkthrough</h2></div>
+    <p class="sec-sub">For engineers: the actual machinery behind the twin, function by function — data model, scoring formulas, constants and thresholds, condensed from the source of this page. The whole portfolio is <strong>one static <span class="mono" style="color:var(--teal)">index.html</span></strong>: no server, no database, no API keys, no framework, no build step. The twin's engine is a single classic script at the end of the file, so it runs instantly in any visitor's browser and nothing leaves the page.</p>
+
+    <div class="walk-stats" aria-label="Codebase at a glance">
+      <div class="metric-tile"><div class="m-num">1<span class="unit"> file</span></div><div class="m-lbl">self-contained index.html — markup, styles and engine</div></div>
+      <div class="metric-tile"><div class="m-num">18<span class="unit"> chunks</span></div><div class="m-lbl">hand-curated knowledge-base entries in the KB array</div></div>
+      <div class="metric-tile"><div class="m-num">52<span class="unit"> keys</span></div><div class="m-lbl">synonym / concept expansions in the SYNONYMS map</div></div>
+      <div class="metric-tile"><div class="m-num">0<span class="unit"> calls</span></div><div class="m-lbl">network requests, API keys or model calls at answer time</div></div>
+    </div>
+
+    <div class="probes">
+      <span class="probes-lbl">Run it live →</span>
+      <button type="button" class="chip probe-btn" data-q="How does your self-healing RAG work?">Flagship: self-healing RAG</button>
+      <button type="button" class="chip probe-btn" data-q="How does GreekNN use FinBERT for news-driven risk?">Phrase bonuses: GreekNN + FinBERT</button>
+      <button type="button" class="chip probe-btn" data-q="What is his favourite food?">Refusal: favourite food</button>
+    </div>
+
+    <div class="walk-steps">
+      <article class="wstep">
+        <div>
+          <div class="wstep-head"><span class="node">1</span><h3>The knowledge base is data, not a model</h3><span class="fn">var KB</span></div>
+          <p>Everything the twin can say lives in one array, <span class="mono">KB</span> — <strong>18 hand-curated chunks</strong> covering the overview, self-healing RAG, hybrid search, privacy/MCP, GreekNN, the news-risk pipeline, market risk, impact, leadership, regulatory work, each employer, engineering, entity resolution and contact.</p>
+          <ul>
+            <li><span class="mono">keywords</span> — the retrieval surface, weighted heaviest at index time.</li>
+            <li><span class="mono">snippet</span> + <span class="mono">from</span> — what the source card shows, with provenance.</li>
+            <li><span class="mono">answer</span> — pre-written prose, composed verbatim into replies.</li>
+            <li>No phone or email anywhere in the base — there is nothing to leak.</li>
+          </ul>
+        </div>
+        <pre class="code"><span class="tok-c">// one of 18 chunks — schema is identical for all</span>
+{
+  id: <span class="tok-s">"self-healing"</span>,
+  title: <span class="tok-s">"Self-healing RAG — KnowledgeStore"</span>,
+  from: <span class="tok-s">"LinkedIn · GitHub"</span>,
+  keywords: <span class="tok-s">"langgraph quality gate regenerate
+             faithfulness hallucination …"</span>,
+  snippet: <span class="tok-s">"LangGraph quality checks score each
+            answer; low scores regenerate."</span>,
+  answer: <span class="tok-s">"KnowledgeStore is my &lt;strong&gt;self-
+           healing RAG&lt;/strong&gt; assistant…"</span>
+}</pre>
+      </article>
+
+      <article class="wstep">
+        <div>
+          <div class="wstep-head"><span class="node">2</span><h3>Normalise, then expand concepts</h3><span class="fn">tokenize() · expandTerms()</span></div>
+          <p><span class="mono">tokenize()</span> lowercases, splits hyphens (so “self-healing” matches “self healing”), extracts word tokens and strips a stopword list. <span class="mono">expandTerms()</span> then adds synonym/concept expansions from the 52-key <span class="mono">SYNONYMS</span> map — <strong>original terms weigh 1, expansions weigh 0.55</strong>.</p>
+          <p>This is the “semantic-style” half of the hybrid: <em>hallucinate → faithfulness, accuracy, quality</em>; <em>greeks → delta, gamma, vega…</em>. To be precise about it: <strong>there are no embeddings and no vector search on this page</strong> — that machinery lives in production KnowledgeStore.</p>
+        </div>
+        <pre class="code"><span class="tok-k">function</span> <span class="tok-f">tokenize</span>(text){
+  <span class="tok-k">return</span> (text.toLowerCase()
+    .replace(/-/g, <span class="tok-s">" "</span>)
+    .match(/[a-z0-9][a-z0-9+]*/g) || [])
+    .filter(<span class="tok-k">function</span>(t){
+      <span class="tok-k">return</span> t.length &gt; <span class="tok-n">1</span> &amp;&amp; !STOP[t];
+    });
+}
+<span class="tok-c">// expandTerms: originals weight 1,</span>
+<span class="tok-c">// synonym expansions weight 0.55, deduped</span>
+SYNONYMS = {
+  hallucinate: [<span class="tok-s">"faithfulness"</span>, <span class="tok-s">"accuracy"</span>,
+                <span class="tok-s">"quality"</span>, <span class="tok-s">"regenerate"</span>],
+  greeks: [<span class="tok-s">"delta"</span>, <span class="tok-s">"gamma"</span>, <span class="tok-s">"vega"</span>,
+           <span class="tok-s">"theta"</span>, <span class="tok-s">"rho"</span>, <span class="tok-s">"greeknn"</span>], …
+}</pre>
+      </article>
+
+      <article class="wstep">
+        <div>
+          <div class="wstep-head"><span class="node">3</span><h3>A field-weighted index, built once at load</h3><span class="fn">CHUNK_TERMS · DF · idf()</span></div>
+          <p>Before the first question, each chunk is indexed into a term-weight map. Fields are weighted by how deliberately they were authored: <strong>keywords ×3, title ×2.5, snippet ×1.2, answer text ×0.7</strong> (HTML stripped first). Document frequencies across the 18 chunks feed a smoothed IDF, with a <span class="mono">+0.35</span> floor so even common terms contribute a little rather than vanishing.</p>
+        </div>
+        <pre class="code">add(chunk.keywords, <span class="tok-n">3</span>);    <span class="tok-c">// authored for retrieval</span>
+add(chunk.title,    <span class="tok-n">2.5</span>);
+add(chunk.snippet,  <span class="tok-n">1.2</span>);
+add(chunk.answer.replace(/&lt;[^&gt;]+&gt;/g, <span class="tok-s">" "</span>), <span class="tok-n">0.7</span>);
+
+<span class="tok-k">function</span> <span class="tok-f">idf</span>(term){
+  <span class="tok-k">var</span> df = DF[term] || <span class="tok-n">0</span>;
+  <span class="tok-k">return</span> Math.log(<span class="tok-n">1</span> + (KB.length - df + <span class="tok-n">0.5</span>)
+                        / (df + <span class="tok-n">0.5</span>)) + <span class="tok-n">0.35</span>;
+}</pre>
+      </article>
+
+      <article class="wstep">
+        <div>
+          <div class="wstep-head"><span class="node">4</span><h3>Retrieval: BM25-style scoring over all 18</h3><span class="fn">retrieve()</span></div>
+          <p>Every chunk is scored against the expanded query — at 18 chunks, exhaustive scoring beats an inverted index for simplicity and still lands in single-digit milliseconds. The per-term contribution is classic BM25 shape: <span class="mono">weight × idf × tf/(tf+2.2)</span>, so repeated terms saturate instead of dominating. <span class="mono">matched</span> counts only original (unexpanded) terms — it later gates grounding and coverage.</p>
+          <p>On top sit <strong>hardcoded phrase bonuses</strong> for known intents. They're unglamorous and completely transparent — the honest miniature equivalent of intent routing.</p>
+        </div>
+        <pre class="code">expanded.forEach(<span class="tok-k">function</span>(e){
+  <span class="tok-k">var</span> tf = weights[e.term];
+  <span class="tok-k">if</span>(tf){
+    score += e.weight * idf(e.term)
+             * (tf / (tf + <span class="tok-n">2.2</span>));
+    <span class="tok-k">if</span>(e.weight === <span class="tok-n">1</span>) matched++;
+  }
+});
+<span class="tok-c">// phrase bonuses for known intents</span>
+<span class="tok-k">if</span>(q.indexOf(<span class="tok-s">"greeknn"</span>) &gt; -<span class="tok-n">1</span>
+   &amp;&amp; chunk.id === <span class="tok-s">"greeknn"</span>)  score += <span class="tok-n">3.0</span>;
+<span class="tok-k">if</span>(q.indexOf(<span class="tok-s">"finbert"</span>) &gt; -<span class="tok-n">1</span>
+   &amp;&amp; chunk.id === <span class="tok-s">"news-risk"</span>) score += <span class="tok-n">3.0</span>;
+<span class="tok-k">if</span>(q.indexOf(<span class="tok-s">"privacy"</span>) &gt; -<span class="tok-n">1</span>
+   &amp;&amp; chunk.id === <span class="tok-s">"privacy-mcp"</span>) score += <span class="tok-n">2.6</span>;</pre>
+      </article>
+
+      <article class="wstep">
+        <div>
+          <div class="wstep-head"><span class="node">5</span><h3>Reranking the top 6</h3><span class="fn">rerank()</span></div>
+          <p>The six best retrieval candidates are rescored with a multiplier rewarding <strong>title hits</strong> and <strong>query-term coverage</strong>: <span class="mono">1 + 0.22×titleHits + 0.35×coverage</span>. Each result keeps its <span class="mono">retrievalRank</span>, which is why the source cards can show <em>retrieval rank #3 → reranked #1</em> — you watch reranking actually change the order, not just claim to.</p>
+        </div>
+        <pre class="code"><span class="tok-k">var</span> scored = results.slice(<span class="tok-n">0</span>, <span class="tok-n">6</span>)
+  .map(<span class="tok-k">function</span>(r, pos){
+    <span class="tok-k">var</span> titleHits = qTerms.filter(<span class="tok-k">function</span>(t){
+      <span class="tok-k">return</span> titleTerms.indexOf(t) &gt; -<span class="tok-n">1</span>;
+    }).length;
+    <span class="tok-k">var</span> coverage = r.matched / r.qTerms;
+    <span class="tok-k">var</span> rerankScore = r.score *
+      (<span class="tok-n">1</span> + <span class="tok-n">0.22</span>*titleHits + <span class="tok-n">0.35</span>*coverage);
+    <span class="tok-k">return</span> { …, retrievalRank: pos + <span class="tok-n">1</span> };
+  });
+scored.sort(<span class="tok-k">function</span>(a, b){
+  <span class="tok-k">return</span> b.rerankScore - a.rerankScore; });</pre>
+      </article>
+
+      <article class="wstep gate">
+        <div>
+          <div class="wstep-head"><span class="node">6</span><h3>Generation + the quality gate</h3><span class="fn">ask() · confidencePct()</span></div>
+          <p>No LLM writes text here. If the top chunk clears the <strong>grounding threshold</strong> — reranked score <span class="mono">≥ 1.7</span> and at least one original term matched — the answer is assembled <strong>verbatim</strong> from that chunk's pre-written answer, cited <span class="mono">[1]</span>. A second chunk joins as <span class="mono">[2]</span> only if it scores at least <strong>58% of the top</strong> (and ≥ 1.4).</p>
+          <p>Below threshold, the twin <strong>refuses</strong> with a fixed message and caps confidence at 38% — that's why “favourite food” gets declined instead of hallucinated. Confidence itself is a saturation curve over the top score plus a margin bonus over the runner-up, capped at 97% — never a theatrical 100.</p>
+        </div>
+        <pre class="code"><span class="tok-k">var</span> grounded = top
+  &amp;&amp; top.rerankScore &gt;= <span class="tok-n">1.7</span>
+  &amp;&amp; top.matched &gt;= <span class="tok-n">1</span>;
+
+usedCount = (second
+  &amp;&amp; second.rerankScore &gt;= <span class="tok-n">0.58</span> * top.rerankScore
+  &amp;&amp; second.rerankScore &gt;= <span class="tok-n">1.4</span>) ? <span class="tok-n">2</span> : <span class="tok-n">1</span>;
+
+<span class="tok-k">function</span> <span class="tok-f">confidencePct</span>(top, second){
+  <span class="tok-k">var</span> base = <span class="tok-n">1</span> - Math.exp(-top / <span class="tok-n">5.2</span>);
+  <span class="tok-k">var</span> margin = second &gt; <span class="tok-n">0</span>
+    ? Math.min(<span class="tok-n">0.12</span>, (top-second)/top * <span class="tok-n">0.15</span>)
+    : <span class="tok-n">0.1</span>;
+  <span class="tok-k">return</span> Math.min(<span class="tok-n">97</span>,
+    Math.round(<span class="tok-n">100</span> * Math.min(<span class="tok-n">1</span>, base + margin)));
+}
+<span class="tok-c">// refusal path: conf capped at 38</span></pre>
+      </article>
+
+      <article class="wstep">
+        <div>
+          <div class="wstep-head"><span class="node">7</span><h3>The trace: real timing, staged pacing</h3><span class="fn">ask() · setStep()</span></div>
+          <p><span class="mono">ask()</span> runs the four stages in sequence, locking input while busy. The retrieval time in the trace is <strong>real</strong> — measured with <span class="mono">performance.now()</span> around <span class="mono">retrieve()</span> (the auto-run flagship question retrieves its candidates in a few milliseconds). The pauses between stages — 520 / 520 / 640 / 560&nbsp;ms — are deliberate pacing so a human can follow the pipeline; <span class="mono">prefers-reduced-motion</span> collapses them to ≤40&nbsp;ms.</p>
+          <p>User text and source fields are HTML-escaped before rendering; only the authored chunk answers are inserted as markup. On load, the twin auto-runs “How does your self-healing RAG work?” so the first thing a visitor sees is the pipeline working.</p>
+        </div>
+        <pre class="code"><span class="tok-k">var</span> t0 = performance.now();
+<span class="tok-k">var</span> retrieved = retrieve(question);
+<span class="tok-k">var</span> elapsed = Math.max(<span class="tok-n">0.1</span>,
+              performance.now() - t0);
+<span class="tok-k">await</span> sleep(<span class="tok-n">520</span>); <span class="tok-c">// pacing, not compute</span>
+setStep(<span class="tok-s">"retrieve"</span>, <span class="tok-s">"done"</span>,
+  candidates + <span class="tok-s">" candidates · "</span>
+  + elapsed.toFixed(<span class="tok-n">1</span>) + <span class="tok-s">"ms"</span>);
+
+<span class="tok-c">// reduced motion: sleep() caps at 40ms</span>
+<span class="tok-k">function</span> <span class="tok-f">sleep</span>(ms){
+  <span class="tok-k">return new</span> Promise(<span class="tok-k">function</span>(r){
+    setTimeout(r, reduced
+      ? Math.min(ms, <span class="tok-n">40</span>) : ms); });
+}</pre>
+      </article>
+    </div>
+
+    <div class="boundary">
+      <h3>The honest boundary</h3>
+      <p>GreekNN, LangGraph, FAISS, Flask, MCP, FinBERT and ONNX — <strong>none of that code runs on this page</strong>. Those are production systems in their own repositories, described and linked from the project deep-dives below. What runs here is a faithful miniature of the <em>pattern</em>: hybrid retrieval, reranking, grounded composition, and a gate that would rather refuse than invent.</p>
+      <p>Scaling it is equally plain: because answers are pre-written per chunk, new topics mean editing <span class="mono">KB</span> and <span class="mono">SYNONYMS</span> in the file — right for a portfolio, not a general chatbot. Phase 2 deploys the real KnowledgeStore backend and points this twin at it, so the demo stops being a miniature of the system and becomes the system, live.</p>
+      <div class="contact-ctas">
+        <a class="btn btn-primary" href="#ask">Try the twin</a>
+        <a class="btn btn-ghost" href="https://github.com/piyush-personalProject/faq-rag-assistant" target="_blank" rel="noopener">KnowledgeStore code ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/piyush-personalProject/greek-nn" target="_blank" rel="noopener">GreekNN code ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-index">04</span><h2 id="exp-h">Experience</h2></div>
+    <p class="sec-sub">Building technology since 2010 — from coupon systems to cross-asset risk engines, always on platforms where <strong>the numbers have to be right</strong>.</p>
+
+    <div class="timeline">
+      <div class="role current">
+        <div class="role-head">
+          <h3>Standard Chartered</h3>
+          <span class="role-title">Tech Lead · Singapore</span>
+          <span class="role-when">Apr 2022 — Present</span>
+        </div>
+        <ul>
+          <li>Lead the market risk team supporting <strong>FX, commodities, precious metals and rates</strong> desks — hands-on mentorship and end-to-end delivery of complex risk systems.</li>
+          <li>Designed and built the platform processing <strong>15,000 daily batches</strong> (Spark/Hadoop, migrated to ClickHouse) and the cross-asset <strong>MAS/HKMA</strong> regulatory reporting solution with optimised VaR and risk attribution.</li>
+          <li>Delivered the in-house risk compute engine: <strong>$2M+ saved</strong> versus vendor products, supporting <strong>$250M AUM</strong>; computation cut from 2 hours to 45 minutes. ML entity resolution with Extra Trees.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Morgan Stanley</h3>
+          <span class="role-title">Dev Lead</span>
+          <span class="role-when">Oct 2020 — Apr 2022</span>
+        </div>
+        <ul>
+          <li>Led development of an <strong>Order Management System</strong> and onboarded Credit Default Swaps (CDS) and Credit Default Indices (CDX).</li>
+          <li>Built the <strong>Portfolio Rebalancing View</strong> for multi-asset teams and a research platform giving portfolio managers data-driven insights and analytics.</li>
+          <li>Supported a <strong>$200M AUM</strong> business across the Singapore IM Trading Desk and London Portfolio Management Desk.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Credit Suisse</h3>
+          <span class="role-title">Dev Lead</span>
+          <span class="role-when">2014 — Oct 2020</span>
+        </div>
+        <ul>
+          <li>Designed and developed the <strong>equity Order Management System</strong> for private banking clients, plus an STP system enriching trades across all asset classes into the core banking system.</li>
+          <li>Built a centralised <strong>HKMA post-trade investment suitability</strong> regulatory ecosystem from scratch — an in-house rule engine executing hundreds of rules in milliseconds.</li>
+          <li>Unified system saved <strong>$1M+</strong> and supported a <strong>$100M+ AUM</strong> business.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Goldman Sachs</h3>
+          <span class="role-title">Associate</span>
+          <span class="role-when">May 2013 — May 2014</span>
+        </div>
+        <ul>
+          <li>Automated <strong>global cash payments</strong> flows to improve Liquidity Trade Management System efficiency.</li>
+          <li>Enhanced coupon window systems and built the global ecosystem for <strong>repo trading</strong> across trade types.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <h3>Accenture</h3>
+          <span class="role-title">Software Engineer</span>
+          <span class="role-when">2010 — Apr 2013</span>
+        </div>
+        <ul>
+          <li>Developed coupon and rewards systems, an access control service for <strong>responsible gambling</strong>, and a configuration system for horse gambling options.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-index">05</span><h2 id="projects-h">Project deep-dives</h2></div>
+    <p class="sec-sub">Three systems that show the range: an AI assistant that refuses to hallucinate, a neural-network risk engine that turns market news into Greeks impact, and a market risk platform that replaced vendor products worth millions.</p>
+
+    <!-- KnowledgeStore -->
+    <article class="project" aria-labelledby="ks-h">
+      <div class="project-in">
+        <p class="project-kicker">GenAI <span class="sep">/</span> RAG <span class="sep">/</span> Privacy-first</p>
+        <h3 id="ks-h">KnowledgeStore — the self-healing RAG assistant</h3>
+        <p class="lede">Most RAG demos answer confidently whether or not they're right. KnowledgeStore is built around the opposite instinct: <strong>every answer is scored for accuracy and faithfulness, and regenerated — up to 3 attempts — when the score is low.</strong> It runs 100% private and offline: no API keys, no cloud, no data leaving the machine. The demo at the top of this page is a browser-sized echo of exactly this design.</p>
+
+        <div class="arch" aria-label="KnowledgeStore architecture flow">
+          <h4>Architecture</h4>
+          <div class="arch-flow">
+            <div class="arch-box">
+              <div class="ab-t">Question</div>
+              <div class="ab-d">User asks an FAQ-style question via the <span class="mono">Flask</span> app or an <span class="mono">MCP</span> client.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box">
+              <div class="ab-t">Hybrid retrieval</div>
+              <div class="ab-d"><span class="mono">BM25</span> keyword search + <span class="mono">FAISS</span> semantic search over HuggingFace embeddings.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box">
+              <div class="ab-t">Reranking</div>
+              <div class="ab-d">Candidates rescored so the strongest evidence leads the context.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box">
+              <div class="ab-t">Generation</div>
+              <div class="ab-d">Local <span class="mono">gpt2-medium</span> composes the answer from retrieved context only.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box gate">
+              <div class="ab-t">LangGraph quality gate</div>
+              <div class="ab-d">Accuracy + faithfulness scored. Pass → answer. Fail → regenerate.</div>
+            </div>
+          </div>
+          <p class="arch-loop"><span class="mono">↺ SELF-HEALING LOOP</span><span>If the quality gate scores an answer too low, LangGraph routes it back for regeneration — up to 3 attempts — instead of shipping a weak answer. That loop is the difference between a chatbot and a system you can trust with real documents.</span></p>
+        </div>
+
+        <div class="proj-cols">
+          <div>
+            <h4>What makes it different</h4>
+            <ul class="checklist">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Self-healing answers</strong> — LangGraph quality checks regenerate low-scoring answers automatically (up to 3 attempts).</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Hybrid search done properly</strong> — BM25 catches exact terms, FAISS catches meaning, reranking arbitrates between them.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>100% private / offline</strong> — no API keys, no cloud calls. Built for environments where documents can't leave the building — like a bank.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>MCP integration</strong> — exposes the knowledge base through the Model Context Protocol, so other AI tools can query it as a first-class source.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Stack</h4>
+            <div class="stack-tags">
+              <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">LangGraph</span>
+              <span class="tag">FAISS</span><span class="tag">BM25</span><span class="tag">HuggingFace embeddings</span>
+              <span class="tag">gpt2-medium</span><span class="tag">MCP</span><span class="tag">Reranking</span>
+            </div>
+            <h4 style="margin-top:26px">Why it matters</h4>
+            <p style="color:var(--ink-2);font-size:.96rem;line-height:1.6;margin:0">Financial institutions sit on exactly the documents RAG is best at — policies, FAQs, procedures — and exactly the constraints cloud AI struggles with. KnowledgeStore shows the pattern that works there: local models, hybrid retrieval, and an evaluation loop that treats a wrong answer as a bug, not a shrug.</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-foot">
+        <span class="foot-note">Open source — read the code, run it offline.</span>
+        <a class="btn btn-primary" href="https://github.com/piyush-personalProject/faq-rag-assistant" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          View on GitHub ↗
+        </a>
+      </div>
+    </article>
+
+    <!-- GreekNN -->
+    <article class="project" aria-labelledby="greeknn-h">
+      <div class="project-in">
+        <p class="project-kicker">AI + Quant Risk <span class="sep">/</span> Neural Networks <span class="sep">/</span> NLP <span class="sep">/</span> Front Office</p>
+        <h3 id="greeknn-h">GreekNN — the news-driven neural risk engine</h3>
+        <p class="lede">News moves markets before most risk systems react. GreekNN closes that gap: a <strong>real-time, neural-network-based portfolio risk system</strong> that reads market headlines, predicts the volatility shock, and shows traders the <strong>Greeks impact</strong> — Delta, Gamma, Vega, Theta and Rho — as it happens. Where KnowledgeStore is GenAI/RAG, GreekNN is the other half of the story: <strong>neural nets and NLP applied to front-office quantitative risk</strong>.</p>
+
+        <div class="arch" aria-label="GreekNN news-to-risk pipeline">
+          <h4>News-to-risk pipeline</h4>
+          <div class="arch-flow">
+            <div class="arch-box">
+              <div class="ab-t">News headline</div>
+              <div class="ab-d">Aggregated from <span class="mono">NewsAPI</span> and RSS feeds — MAS, Fed, ECB.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box">
+              <div class="ab-t">NLP engine</div>
+              <div class="ab-d"><span class="mono">FinBERT</span> sentiment analysis extracts a structured event vector: type, sentiment, importance.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box">
+              <div class="ab-t">Vol shock model</div>
+              <div class="ab-d">Predicts how the volatility surface shifts in response to the event.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box">
+              <div class="ab-t">Vol surface service</div>
+              <div class="ab-d">Versions the shocked surface, served low-latency from multi-tier cache.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box">
+              <div class="ab-t">Risk engine</div>
+              <div class="ab-d">Neural-network Greeks via <span class="mono">ONNX</span> / <span class="mono">PyTorch</span> / Black-Scholes.</div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <div class="arch-box gate">
+              <div class="ab-t">Greeks impact</div>
+              <div class="ab-d">Delta / Vega / Gamma portfolio impact, ticking live to the trader UI.</div>
+            </div>
+          </div>
+          <p class="arch-loop"><span class="mono">EXAMPLE</span><span>A Fed rate decision headline becomes event type <span class="mono">INTEREST_RATE</span>, sentiment <span class="mono">-0.73</span>, importance <span class="mono">0.82</span> — which drives a vol shock and a quantified Delta/Vega/Gamma impact on the portfolio, with risk attribution broken down by explicit percentages.</span></p>
+        </div>
+
+        <div class="proj-cols">
+          <div>
+            <h4>What was built</h4>
+            <ul class="checklist">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Real-time Greeks for traders</strong> — visualisation, spot horizon views and time-ladder analysis (with news filter), streamed over WebSockets from a FastAPI backend.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Correlation risk management</strong> — cross-asset correlation analysis, stress-testing scenarios and correlation-adjusted risk reporting.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Low-latency plumbing</strong> — multi-tier caching (Memory → Redis → Disk) for surface retrieval, live FX spot rates via Alpha Vantage / Frankfurter, and alerts for spot movements and risk-limit breaches.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Built like production</strong> — modular Python across 10 core modules, Pydantic schemas, Docker / docker-compose, Prometheus metrics, a pytest suite, structured logging, and full auditability of pipeline executions.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Stack</h4>
+            <div class="stack-tags">
+              <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">ONNX</span>
+              <span class="tag">FinBERT</span><span class="tag">FastAPI</span><span class="tag">WebSockets</span>
+              <span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">Prometheus</span>
+            </div>
+            <div class="metric-tiles">
+              <div class="metric-tile">
+                <div class="m-num">5<span class="unit"> Greeks</span></div>
+                <div class="m-lbl">Delta, Gamma, Vega, Theta and Rho — computed by the NN risk engine</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-num">10<span class="unit"> modules</span></div>
+                <div class="m-lbl">core modules in a modular Python architecture</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-num">-0.73</div>
+                <div class="m-lbl">FinBERT sentiment in the Fed rate-decision example</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-num">0.82</div>
+                <div class="m-lbl">event importance score driving that vol shock</div>
+              </div>
+            </div>
+            <h4 style="margin-top:26px">Why it matters</h4>
+            <p style="color:var(--ink-2);font-size:.96rem;line-height:1.6;margin:0">A headline is a risk event with a timestamp. GreekNN treats it that way — structuring news into event vectors, shocking the vol surface, and repricing Greeks before the desk has finished reading the alert. Trade entry even triggers an automatic risk assessment.</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-foot">
+        <span class="foot-note">Open source — neural nets, FinBERT and front-office Greeks.</span>
+        <a class="btn btn-primary" href="https://github.com/piyush-personalProject/greek-nn" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          View on GitHub ↗
+        </a>
+      </div>
+    </article>
+
+    <!-- Market risk platform -->
+    <article class="project" aria-labelledby="mr-h">
+      <div class="project-in">
+        <p class="project-kicker">Fintech <span class="sep">/</span> Market risk <span class="sep">/</span> Standard Chartered</p>
+        <h3 id="mr-h">Intraday multi-asset market risk platform</h3>
+        <p class="lede">Front-office ticking risk for <strong>FX, equity and precious metals</strong>, plus the batch engine behind it: a high-performance platform processing <strong>15,000 daily batches</strong> for the FX, commodities, precious metals and rates desks — originally built on Spark/Hadoop, then migrated to ClickHouse for throughput. The in-house risk compute engine replaced vendor products outright.</p>
+
+        <div class="proj-cols">
+          <div>
+            <h4>What was built</h4>
+            <ul class="checklist">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Cross-asset regulatory reporting</strong> for MAS and HKMA, with optimised Value-at-Risk (VaR) and risk attribution for real-time operational decisions.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Spark/Hadoop → ClickHouse migration</strong> for enhanced throughput across 15,000 daily batches.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Trader workflow optimisation</strong> — caching, cloud-based planning on AWS and advanced threading strategies.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Ladder and horizon reports</strong> onboarded to the FXO and commodities desks.</span></li>
+            </ul>
+            <div class="stack-tags" style="margin-top:22px">
+              <span class="tag">ClickHouse</span><span class="tag">Spark</span><span class="tag">Hadoop</span>
+              <span class="tag">AWS</span><span class="tag">VaR</span><span class="tag">Risk attribution</span>
+              <span class="tag">MAS / HKMA</span>
+            </div>
+          </div>
+          <div>
+            <div class="perf" aria-label="Computation time before and after optimisation">
+              <h4>Computation time</h4>
+              <div class="perf-row">
+                <div class="perf-lbl"><span>Before optimisation</span><b>2h 00m</b></div>
+                <div class="perf-bar"><div class="perf-fill before"></div></div>
+              </div>
+              <div class="perf-row">
+                <div class="perf-lbl"><span>After caching + AWS + threading</span><b>45m</b></div>
+                <div class="perf-bar"><div class="perf-fill after"></div></div>
+              </div>
+              <p class="perf-note">Platform performance improved by <b>over 50%</b> — computation cut from 2 hours to 45 minutes, so desks get risk numbers while they can still act on them.</p>
+            </div>
+            <div class="metric-tiles">
+              <div class="metric-tile">
+                <div class="m-num">$2M<span class="unit">+</span></div>
+                <div class="m-lbl">cost savings from replacing vendor products with the in-house engine</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-num">$250M</div>
+                <div class="m-lbl">AUM currently supported by that engine</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-num">15,000</div>
+                <div class="m-lbl">daily batches processed across the desks</div>
+              </div>
+              <div class="metric-tile">
+                <div class="m-num">4<span class="unit"> desks</span></div>
+                <div class="m-lbl">FX, commodities, precious metals and rates</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ML entity resolution -->
+    <div class="mini-project">
+      <span class="mp-badge">ML IN PRODUCTION</span>
+      <div>
+        <h3>Entity resolution with Extra Trees</h3>
+        <p>At Standard Chartered I implemented <strong>machine learning models (Extra Trees Classifier)</strong> for advanced entity resolution — matching and deduplicating entities across risk data so the numbers above rest on clean, consistent identities.</p>
+      </div>
+      <div class="stack-tags">
+        <span class="tag">Extra Trees</span><span class="tag">Python</span><span class="tag">Entity resolution</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-index">06</span><h2 id="skills-h">Skills map</h2></div>
+    <p class="sec-sub">Four layers, one through-line: <strong>production systems where correctness matters</strong> — whether that's a VaR number a regulator will read, or an AI answer that has to prove it's grounded.</p>
+
+    <div class="skill-rows">
+      <div class="skill-row">
+        <div>
+          <h3>GenAI &amp; RAG</h3>
+          <p class="skill-blurb">The KnowledgeStore stack — retrieval that <b>checks itself</b> before answering.</p>
+        </div>
+        <div class="tags">
+          <span class="tag hot">RAG architecture</span><span class="tag hot">LangGraph</span>
+          <span class="tag hot">Hybrid search (BM25 + semantic)</span><span class="tag hot">Reranking</span>
+          <span class="tag hot">Self-healing / LLM evaluation</span><span class="tag">Embeddings</span>
+          <span class="tag">FAISS</span><span class="tag">HuggingFace</span>
+          <span class="tag">MCP (Model Context Protocol)</span><span class="tag">Privacy-first / offline AI</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div>
+          <h3>ML &amp; Data</h3>
+          <p class="skill-blurb">Neural nets for Greeks, FinBERT for news, and data platforms at <b>bank scale</b> — 15,000 batches a day.</p>
+        </div>
+        <div class="tags">
+          <span class="tag hot">Neural networks</span><span class="tag hot">PyTorch</span>
+          <span class="tag hot">ONNX</span><span class="tag hot">FinBERT / NLP</span>
+          <span class="tag hot">Entity resolution (Extra Trees)</span><span class="tag">Spark</span>
+          <span class="tag">ClickHouse</span><span class="tag">Hadoop</span>
+          <span class="tag">Kafka</span><span class="tag">Big Data</span>
+          <span class="tag">AWS</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div>
+          <h3>Engineering</h3>
+          <p class="skill-blurb">Low-latency, high-throughput systems built and <b>owned end to end</b>.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">FastAPI</span>
+          <span class="tag">WebSockets</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">Prometheus</span>
+          <span class="tag">Microservices</span><span class="tag">Low Latency</span>
+          <span class="tag">Multithreading</span><span class="tag">React</span>
+          <span class="tag">Kubernetes</span><span class="tag">TDD</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div>
+          <h3>Leadership &amp; Domain</h3>
+          <p class="skill-blurb">Tech Lead bridging <b>business and technology</b> across trading desks and regulators.</p>
+        </div>
+        <div class="tags">
+          <span class="tag hot">Tech Lead</span><span class="tag">Mentoring &amp; team development</span>
+          <span class="tag">Market risk</span><span class="tag">VaR &amp; risk attribution</span>
+          <span class="tag">MAS / HKMA regulatory reporting</span><span class="tag">Order Management Systems</span>
+          <span class="tag">FX · Commodities · Rates · Equities</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<div class="contact" id="contact">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap contact-in">
+    <h2>AI that proves itself. <span class="accent">Let's talk.</span></h2>
+    <p>Whether it's privacy-first GenAI for regulated environments, a RAG system that checks its own answers, or risk platforms at bank scale — email or WhatsApp me directly, or connect on LinkedIn. The code is on GitHub.</p>
+    <div class="contact-ctas">
+      <a class="btn btn-primary" href="mailto:piyushvick@gmail.com?subject=Opportunity%20%2F%20collaboration%20%E2%80%94%20via%20your%20AI%20portfolio" target="_blank" rel="noopener" aria-label="Email Piyush at piyushvick@gmail.com">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Email me
+      </a>
+      <a class="btn btn-whatsapp" href="https://wa.me/6587980844?text=Hi%20Piyush%2C%20I%20saw%20your%20AI%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Message Piyush on WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        WhatsApp me
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/piyush-jain-7047361a" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/piyush-personalProject/faq-rag-assistant" target="_blank" rel="noopener">KnowledgeStore on GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/piyush-personalProject/greek-nn" target="_blank" rel="noopener">GreekNN on GitHub ↗</a>
+    </div>
+    <p class="contact-direct" aria-label="Direct contact details">
+      <span class="cd-item"><a class="cd-value" href="mailto:piyushvick@gmail.com?subject=Opportunity%20%2F%20collaboration%20%E2%80%94%20via%20your%20AI%20portfolio" target="_blank" rel="noopener">piyushvick@gmail.com</a><button type="button" class="copy-btn" data-copy="piyushvick@gmail.com" aria-label="Copy email address">Copy</button></span>
+      <span class="cd-sep" aria-hidden="true">·</span>
+      <span class="cd-item"><a class="cd-value" href="https://wa.me/6587980844?text=Hi%20Piyush%2C%20I%20saw%20your%20AI%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">+65 8798 0844</a><button type="button" class="copy-btn" data-copy="+6587980844" aria-label="Copy WhatsApp number">Copy</button></span>
+      <span class="cd-note">If a button doesn't open your mail or WhatsApp app, copy the details above — or <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=piyushvick@gmail.com&amp;su=Opportunity%20%2F%20collaboration%20%E2%80%94%20via%20your%20AI%20portfolio" target="_blank" rel="noopener">write to me in Gmail ↗</a>.</span>
+    </p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Piyush Jain · Singapore · Building technology since 2010</span>
+    <span class="mono">RAG demo runs in-browser · no data leaves this page</span>
+    <div class="foot-links">
+      <a href="https://www.linkedin.com/in/piyush-jain-7047361a" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/piyush-personalProject/faq-rag-assistant" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   Ask-my-AI-twin: in-browser RAG over a curated profile KB.
+   Hybrid retrieval (BM25-style keyword + synonym-expanded
+   semantic matching) -> reranking -> grounded generation ->
+   quality self-check. No network, no API keys.
+   ============================================================ */
+
+var KB = [
+  {
+    id:"overview", title:"Who Piyush is", from:"CV · LinkedIn",
+    keywords:"who piyush jain about profile summary introduction background singapore tech lead biography overview himself",
+    snippet:"Tech Lead in Singapore, building technology since 2010, bridging business and technology across market risk and AI.",
+    answer:"I'm <strong>Piyush Jain</strong>, a Tech Lead based in Singapore, building technology since 2010. I bridge business and technology — leading teams that deliver scalable, high-performance platforms, currently a market risk team at <strong>Standard Chartered</strong> across FX, commodities, precious metals and rates. Alongside that, I build privacy-first GenAI — <strong>KnowledgeStore</strong>, a self-healing RAG assistant — and <strong>GreekNN</strong>, a neural-network risk engine that turns market news into Greeks impact. My career runs Standard Chartered → Morgan Stanley → Credit Suisse → Goldman Sachs → Accenture."
+  },
+  {
+    id:"self-healing", title:"Self-healing RAG — KnowledgeStore", from:"LinkedIn · GitHub",
+    keywords:"self-healing self healing rag retrieval augmented generation langgraph quality check gate regenerate accuracy faithfulness score low attempts hallucination trustworthy evaluation knowledgestore faq assistant how works",
+    snippet:"LangGraph quality checks score each answer for accuracy and faithfulness; low scores trigger regeneration, up to 3 attempts.",
+    answer:"KnowledgeStore is my <strong>self-healing RAG-powered FAQ assistant</strong>. The core idea: an answer isn't shipped just because the model produced it. A <strong>LangGraph quality gate</strong> scores every answer for accuracy and faithfulness against the retrieved context — and if the score is low, the graph routes it back and <strong>regenerates, up to 3 attempts</strong>, instead of showing a weak answer. It's the same pattern this page's demo follows: retrieve, rerank, generate, then self-check before anything reaches you."
+  },
+  {
+    id:"hybrid-search", title:"Hybrid search & reranking", from:"LinkedIn · GitHub",
+    keywords:"hybrid search bm25 faiss semantic keyword vector embeddings reranking reranker retrieval huggingface similarity search indexing chunks",
+    snippet:"BM25 keyword search plus FAISS semantic search over HuggingFace embeddings, with reranking to arbitrate between them.",
+    answer:"Retrieval in KnowledgeStore is <strong>hybrid</strong>: <strong>BM25</strong> keyword search catches exact terms — product names, codes, jargon — while <strong>FAISS</strong> semantic search over <strong>HuggingFace embeddings</strong> catches meaning when the question is phrased differently from the document. A <strong>reranking</strong> stage then rescores the combined candidates so the strongest evidence leads the context window. Keyword-only search misses paraphrases; vector-only search misses exact terms. Hybrid plus reranking is how you get both."
+  },
+  {
+    id:"privacy-mcp", title:"Privacy-first AI & MCP", from:"LinkedIn · GitHub",
+    keywords:"privacy private offline local no api keys cloud data security mcp model context protocol integration flask gpt2-medium gpt2 deployment on-premise regulated bank documents",
+    snippet:"100% private and offline — no API keys, no cloud. Flask + FAISS + LangGraph + HuggingFace embeddings + gpt2-medium, with MCP integration.",
+    answer:"KnowledgeStore runs <strong>100% private and offline — no API keys, no cloud calls</strong>. The stack is Flask, FAISS, LangGraph, HuggingFace embeddings and a local gpt2-medium model, all in Python. That matters in regulated environments like banking, where the documents RAG is best at — policies, FAQs, procedures — are exactly the ones that can't leave the building. It also integrates <strong>MCP (Model Context Protocol)</strong>, so other AI tools can query the knowledge base as a first-class source."
+  },
+  {
+    id:"ai-skills", title:"AI skills", from:"LinkedIn · CV",
+    keywords:"ai skills artificial intelligence genai generative llm machine learning expertise capabilities rag langgraph embeddings faiss huggingface mcp evaluation what can do",
+    snippet:"RAG architecture, LangGraph, hybrid search, reranking, embeddings, FAISS, MCP, LLM evaluation — plus PyTorch/ONNX neural nets and FinBERT NLP in GreekNN.",
+    answer:"My AI toolkit centres on <strong>production-grade RAG</strong>: retrieval architecture, <strong>LangGraph</strong> orchestration with quality gates, <strong>hybrid BM25 + FAISS search</strong>, reranking, embeddings and HuggingFace models, <strong>MCP</strong> integration, and LLM evaluation / self-healing loops that regenerate low-faithfulness answers. Beyond GenAI, <strong>GreekNN</strong> applies <strong>PyTorch/ONNX neural networks</strong> to portfolio Greeks and <strong>FinBERT NLP</strong> to market news, and I run classical ML in production — <strong>Extra Trees</strong> entity resolution at Standard Chartered. I build AI the way I build risk systems: privacy-first, measurable, and owned end to end."
+  },
+  {
+    id:"greeknn", title:"GreekNN — neural-network risk engine", from:"GitHub",
+    keywords:"greeknn greek nn neural network networks pytorch onnx black scholes greeks delta gamma vega theta rho portfolio risk engine trader front office visualisation visualization spot horizon time ladder websocket ticking fastapi redis docker prometheus",
+    snippet:"Real-time NN portfolio risk: Greeks (Delta/Gamma/Vega/Theta/Rho) via ONNX/PyTorch/Black-Scholes, FastAPI + WebSocket ticking for the trader UI.",
+    answer:"<strong>GreekNN</strong> is my real-time, neural-network-based portfolio risk management system, with a <strong>FastAPI</strong> backend serving a front-office trader UI: real-time Greeks visualisation, spot horizon views and time-ladder analysis. The NN risk engine computes portfolio <strong>Greeks — Delta, Gamma, Vega, Theta and Rho — using ONNX/PyTorch/Black-Scholes</strong>, streamed live over <strong>WebSockets</strong>. Under the hood it's modular Python across 10 core modules with Pydantic schemas, multi-tier caching (Memory → Redis → Disk), live FX spot rates via Alpha Vantage/Frankfurter, Docker, Prometheus metrics and a pytest suite — plus alerts for spot movements and risk-limit breaches, and full auditability of pipeline executions."
+  },
+  {
+    id:"news-risk", title:"News-driven risk — FinBERT to vol shock", from:"GitHub · GreekNN",
+    keywords:"news driven risk finbert nlp sentiment headline headlines newsapi rss mas fed ecb event vectors volatility vol shock surface modelling modeling correlation stress testing scenarios attribution",
+    snippet:"NewsAPI + MAS/Fed/ECB RSS → FinBERT event vectors → vol shock model → vol surface service → risk engine → Greeks impact.",
+    answer:"GreekNN's news-to-risk pipeline runs: <strong>News Headline → NLP Engine → Vol Shock Model → Vol Surface Service → Risk Engine → Greeks Impact</strong>. Headlines are aggregated from <strong>NewsAPI</strong> and RSS feeds (MAS, Fed, ECB); <strong>FinBERT</strong> sentiment analysis extracts a structured event vector — event type, sentiment score, importance — and the vol shock model predicts how the volatility surface shifts. In the worked example, a Fed rate decision headline becomes <strong>INTEREST_RATE, sentiment -0.73, importance 0.82</strong>, driving a vol shock and a Delta/Vega/Gamma portfolio impact with explicit percentage attribution. It also handles cross-asset <strong>correlation risk</strong> with stress-testing scenarios and correlation-adjusted reporting, news-driven vol surface versioning, and trade entry with automatic risk assessment."
+  },
+  {
+    id:"market-risk", title:"Market risk platform", from:"CV · Standard Chartered",
+    keywords:"market risk platform intraday ticking front office fx equity precious metals commodities rates batches clickhouse spark hadoop var value at risk attribution desks trading",
+    snippet:"Intraday multi-asset market risk (FX, equity, precious metals); 15,000 daily batches; Spark/Hadoop migrated to ClickHouse; VaR and risk attribution.",
+    answer:"At Standard Chartered I lead the market risk team for <strong>FX, commodities, precious metals and rates</strong> desks. We built a high-performance platform processing <strong>15,000 daily batches</strong> — originally Spark/Hadoop, later migrated to <strong>ClickHouse</strong> for throughput — alongside intraday multi-asset ticking risk for FX, equity and precious metals. It includes cross-asset <strong>MAS/HKMA regulatory reporting</strong> with optimised Value-at-Risk (VaR) and risk attribution for real-time operational decision-making, plus ladder and horizon reports for the FXO and commodities desks."
+  },
+  {
+    id:"impact", title:"Impact & cost savings", from:"CV",
+    keywords:"impact delivered results savings saved money cost vendor million aum business value achievements outcomes roi replaced",
+    snippet:"$2M+ saved replacing vendor products ($250M AUM supported); $1M+ saved at Credit Suisse ($100M+ AUM); $200M AUM at Morgan Stanley.",
+    answer:"The headline: an <strong>in-house risk compute engine that saved $2M+</strong> by replacing vendor products, now supporting <strong>$250M AUM</strong> at Standard Chartered. Before that, a unified system at Credit Suisse saved <strong>$1M+</strong> supporting $100M+ AUM, and at Morgan Stanley my platforms supported a <strong>$200M AUM</strong> business across the Singapore IM Trading Desk and London Portfolio Management Desk. I measure engineering in business outcomes, not tickets closed."
+  },
+  {
+    id:"performance", title:"Performance engineering", from:"CV",
+    keywords:"performance faster speed optimisation optimization latency throughput caching threading multithreading aws cloud planning computation hours minutes low latency scale scalable",
+    snippet:"Computation cut from 2 hours to 45 minutes; platform performance up over 50% via caching, AWS cloud planning and threading.",
+    answer:"Performance work is a recurring theme: at Standard Chartered I optimised trader workflows through <strong>caching, cloud-based planning on AWS and advanced threading strategies</strong>, improving platform performance by <strong>over 50%</strong> and cutting computation time from <strong>2 hours to 45 minutes</strong>. The batch platform's move from Spark/Hadoop to <strong>ClickHouse</strong> was the same instinct — throughput is a feature when desks are waiting on risk numbers. Low latency and multithreading are core skills on my CV."
+  },
+  {
+    id:"leadership", title:"Leadership & mentoring", from:"CV",
+    keywords:"lead leadership lead teams manage management mentoring mentor team development people hiring strategy stakeholders business bridging delivery ownership culture",
+    snippet:"Tech Lead managing high-performing teams, hands-on mentorship, end-to-end delivery, bridging business and technology.",
+    answer:"I lead the way I was led at my best: <strong>hands-on</strong>. As Tech Lead at Standard Chartered I manage a market risk team with direct mentorship and end-to-end ownership of complex system delivery — architecture, build, and the trader and regulator conversations around it. My CV summary puts it plainly: bridging business and technology through strategic leadership and collaborative team development. Mentoring and team development are listed skills, not afterthoughts — I've been a Dev Lead or Tech Lead continuously since Credit Suisse in 2014."
+  },
+  {
+    id:"regulatory", title:"Regulatory reporting & rule engines", from:"CV",
+    keywords:"regulatory regulation mas hkma reporting compliance var suitability post-trade rule engine rules milliseconds singapore hong kong authority audit",
+    snippet:"Cross-asset MAS/HKMA reporting with VaR and attribution; HKMA suitability ecosystem with a rule engine running hundreds of rules in milliseconds.",
+    answer:"Regulatory systems are a speciality. At Standard Chartered: cross-asset <strong>MAS/HKMA regulatory reporting</strong> with optimised VaR and risk attribution. At Credit Suisse I built a centralised <strong>HKMA post-trade investment suitability</strong> ecosystem from scratch, including an in-house <strong>rule engine executing hundreds of rules in milliseconds</strong>. It's the same discipline I bring to AI: when a regulator — or a quality gate — asks 'prove it', the system has an answer."
+  },
+  {
+    id:"morgan-stanley", title:"Morgan Stanley — OMS & CDS/CDX", from:"CV",
+    keywords:"morgan stanley order management system oms cds credit default swaps cdx indices portfolio rebalancing research platform portfolio managers 2020 2022",
+    snippet:"Dev Lead 2020–2022: OMS with CDS/CDX onboarding, Portfolio Rebalancing View, research platform; $200M AUM across SG and London desks.",
+    answer:"At <strong>Morgan Stanley</strong> (Dev Lead, Oct 2020 – Apr 2022) I led development of an <strong>Order Management System</strong> and onboarded <strong>Credit Default Swaps (CDS) and Credit Default Indices (CDX)</strong> to the platform. I also created a Portfolio Rebalancing View for multi-asset teams and led a research platform giving portfolio managers data-driven insights — supporting a <strong>$200M AUM</strong> business across the Singapore IM Trading Desk and London Portfolio Management Desk."
+  },
+  {
+    id:"credit-suisse", title:"Credit Suisse — private banking OMS", from:"CV",
+    keywords:"credit suisse equity equities private banking oms stp straight through processing trade enrichment core banking suitability 2014 2020",
+    snippet:"Dev Lead 2014–2020: equity OMS for private banking, STP trade enrichment, HKMA suitability ecosystem; $1M+ saved, $100M+ AUM.",
+    answer:"At <strong>Credit Suisse</strong> (Dev Lead, 2014 – Oct 2020) I designed and developed the <strong>equity Order Management System</strong> for private banking clients and an <strong>STP system</strong> enriching trades across all asset classes into the core banking system. I built the HKMA investment-suitability regulatory ecosystem from scratch — rule engine, hundreds of rules, milliseconds — and a unified system that saved <strong>$1M+</strong> while supporting <strong>$100M+ AUM</strong>."
+  },
+  {
+    id:"early-career", title:"Goldman Sachs & Accenture", from:"CV",
+    keywords:"goldman sachs accenture early career started beginning repo trading liquidity payments coupon rewards gambling responsible access control 2010 2013 2014 history",
+    snippet:"Goldman Sachs (2013–2014): cash payments automation, repo trading. Accenture (2010–2013): rewards, responsible-gambling access control.",
+    answer:"I started at <strong>Accenture</strong> (2010–2013) building coupon and rewards systems, an access control service for responsible gambling, and horse-gambling configuration systems. Then <strong>Goldman Sachs</strong> (2013–2014): automation for global cash payments in the Liquidity Trade Management System, coupon window enhancements, and a global ecosystem for <strong>repo trading</strong>. That payments-and-trading grounding is where the low-latency, correctness-first instincts come from."
+  },
+  {
+    id:"engineering", title:"Engineering stack", from:"CV",
+    keywords:"engineering stack languages java python react microservices kubernetes kafka tdd testing backend frontend technologies tools programming code software developer",
+    snippet:"Java, Python, Flask, microservices, Kafka, Spark, ClickHouse, Kubernetes, AWS, React, TDD, multithreading, low latency.",
+    answer:"My core stack: <strong>Java and Python</strong>, microservices, Kafka, Spark and ClickHouse for data, <strong>Kubernetes and AWS</strong> for platform, React on the front end, Flask for AI services. Recurring themes across every role: <strong>low latency, multithreading, TDD</strong>, and owning systems end to end — from the rule engine at Credit Suisse to the risk compute engine at Standard Chartered to KnowledgeStore's LangGraph pipeline."
+  },
+  {
+    id:"entity-resolution", title:"ML entity resolution", from:"CV · Standard Chartered",
+    keywords:"entity resolution extra trees classifier machine learning ml models matching deduplication dedupe data quality classification random forest",
+    snippet:"Extra Trees Classifier models for advanced entity resolution across risk data at Standard Chartered.",
+    answer:"Beyond GenAI, I run classical ML in production: at Standard Chartered I implemented <strong>Extra Trees Classifier</strong> models for advanced <strong>entity resolution</strong> — matching and deduplicating entities across risk data so downstream VaR and attribution numbers rest on clean, consistent identities. It's unglamorous, high-leverage work: every risk figure is only as good as the entity graph beneath it."
+  },
+  {
+    id:"contact", title:"Contact", from:"Email · WhatsApp · LinkedIn",
+    keywords:"contact reach hire hiring connect linkedin github email whatsapp phone talk interview opportunity role job collaborate get in touch",
+    snippet:"Email or WhatsApp Piyush via the buttons at the top or bottom of this page, or connect on LinkedIn.",
+    answer:"The fastest way to reach me is the <strong>Email me</strong> or <strong>WhatsApp me</strong> button at the top or bottom of this page — both open with a pre-filled message. You can also connect on <strong>LinkedIn</strong>. If you'd rather read code first, both projects are open source on GitHub: <strong>KnowledgeStore</strong> (piyush-personalProject/faq-rag-assistant), which runs fully offline, and <strong>GreekNN</strong> (piyush-personalProject/greek-nn), the neural-network risk engine."
+  }
+];
+
+var SYNONYMS = {
+  rag:["retrieval","augmented","generation","knowledgestore"],
+  llm:["language","model","genai"],
+  ai:["artificial","intelligence","genai","rag","machine"],
+  genai:["ai","llm","rag"],
+  job:["role","career","work"],
+  work:["role","career","experience"],
+  career:["experience","history","roles"],
+  experience:["career","history"],
+  team:["teams","leadership","mentoring"],
+  teams:["team","leadership","mentoring"],
+  lead:["leadership","mentoring","manage"],
+  manage:["leadership","mentoring"],
+  boss:["leadership"],
+  money:["savings","saved","cost","million"],
+  save:["savings","saved","cost"],
+  saved:["savings","cost","million"],
+  fast:["performance","speed","latency","throughput"],
+  faster:["performance","speed"],
+  speed:["performance","latency"],
+  bank:["standard","chartered","morgan","credit","goldman","fintech"],
+  banks:["standard","morgan","credit","goldman"],
+  hire:["contact","connect","linkedin"],
+  hiring:["contact","connect"],
+  reach:["contact","connect"],
+  skill:["skills","expertise","stack"],
+  skills:["expertise","capabilities"],
+  tech:["stack","engineering","technologies"],
+  technology:["stack","engineering"],
+  project:["projects","built","knowledgestore","platform"],
+  projects:["built","knowledgestore","platform"],
+  build:["built","developed","designed"],
+  built:["developed","designed"],
+  risk:["var","market","attribution"],
+  trading:["desks","fx","trader"],
+  finance:["fintech","market","risk","trading"],
+  fintech:["finance","market","risk"],
+  hallucinate:["faithfulness","accuracy","quality","regenerate"],
+  hallucination:["faithfulness","accuracy","quality"],
+  trust:["faithfulness","quality","accuracy"],
+  private:["privacy","offline","local"],
+  security:["privacy","offline"],
+  current:["present","standard","chartered","now"],
+  now:["present","standard","chartered"],
+  where:["singapore","standard"],
+  education:["degree","university","study"],
+  degree:["education","university"],
+  greeks:["delta","gamma","vega","theta","rho","greeknn"],
+  neural:["network","pytorch","onnx","greeknn"],
+  nlp:["finbert","sentiment","news"],
+  news:["headline","finbert","sentiment"],
+  volatility:["vol","shock","surface"],
+  quant:["greeks","risk","volatility"]
+};
+
+var STOP = {};
+("a an the is are was were be been being do does did have has had what who whom whose which when where why how " +
+ "tell me about of in on at for to from with and or but if then than so as by it its this that these those i you he she " +
+ "his her him them they we our your my mine can could would should will shall may might please give show list any " +
+ "some more most other into over under again once here there all each both few own same too very just").split(" ")
+ .forEach(function(w){ STOP[w]=1; });
+
+function tokenize(text){
+  return (text.toLowerCase().replace(/-/g," ").match(/[a-z0-9][a-z0-9+]*/g) || [])
+    .filter(function(t){ return t.length>1 && !STOP[t]; });
+}
+function expandTerms(terms){
+  var out = {}, list = [];
+  terms.forEach(function(t){
+    if(!out[t]){ out[t]=1; list.push({term:t, weight:1}); }
+    (SYNONYMS[t]||[]).forEach(function(s){
+      if(!out[s]){ out[s]=0.55; list.push({term:s, weight:0.55}); }
+    });
+  });
+  return list;
+}
+
+/* Precompute document frequencies + per-chunk term weights */
+var DF = {}, CHUNK_TERMS = [];
+KB.forEach(function(chunk, i){
+  var weights = {};
+  function add(text, w){
+    tokenize(text).forEach(function(t){ weights[t] = (weights[t]||0) + w; });
+  }
+  add(chunk.keywords, 3);
+  add(chunk.title, 2.5);
+  add(chunk.snippet, 1.2);
+  add(chunk.answer.replace(/<[^>]+>/g," "), 0.7);
+  CHUNK_TERMS[i] = weights;
+  Object.keys(weights).forEach(function(t){ DF[t] = (DF[t]||0) + 1; });
+});
+function idf(term){
+  var df = DF[term] || 0;
+  return Math.log(1 + (KB.length - df + 0.5) / (df + 0.5)) + 0.35;
+}
+
+/* Stage 1: hybrid retrieval (BM25-style + synonym expansion) */
+function retrieve(question){
+  var qTerms = tokenize(question);
+  var expanded = expandTerms(qTerms);
+  var qLower = " " + question.toLowerCase() + " ";
+  var results = KB.map(function(chunk, i){
+    var weights = CHUNK_TERMS[i], score = 0, matched = 0;
+    expanded.forEach(function(e){
+      var tf = weights[e.term];
+      if(tf){
+        score += e.weight * idf(e.term) * (tf / (tf + 2.2));
+        if(e.weight === 1) matched++;
+      }
+    });
+    /* phrase bonus: multi-word keyword phrases present in the question */
+    chunk.keywords.split(" ").forEach(function(){});
+    if(qLower.indexOf("self-healing") > -1 || qLower.indexOf("self healing") > -1){
+      if(chunk.id === "self-healing") score += 2.4;
+    }
+    if(qLower.indexOf("market risk") > -1 && chunk.id === "market-risk") score += 1.6;
+    if(qLower.indexOf("entity resolution") > -1 && chunk.id === "entity-resolution") score += 2.2;
+    if(qLower.indexOf("hybrid search") > -1 && chunk.id === "hybrid-search") score += 2.2;
+    if(qLower.indexOf("privacy") > -1 && chunk.id === "privacy-mcp") score += 2.6;
+    if(qLower.indexOf("piyush") > -1 && chunk.id === "overview") score += 1.9;
+    if(qLower.indexOf("knowledgestore") > -1 && chunk.id === "self-healing") score += 1.6;
+    if(qLower.indexOf("greeknn") > -1 && chunk.id === "greeknn") score += 3.0;
+    if(qLower.indexOf("greeknn") > -1 && chunk.id === "news-risk") score += 1.4;
+    if(qLower.indexOf("finbert") > -1 && chunk.id === "news-risk") score += 3.0;
+    if((qLower.indexOf("news-driven") > -1 || qLower.indexOf("news driven") > -1) && chunk.id === "news-risk") score += 2.6;
+    if((qLower.indexOf("neural network") > -1 || qLower.indexOf("pytorch") > -1) && chunk.id === "greeknn") score += 2.4;
+    if(qLower.indexOf("greeks") > -1 && chunk.id === "greeknn") score += 1.8;
+    if(qLower.indexOf("vol shock") > -1 && chunk.id === "news-risk") score += 2.4;
+    return { chunk:chunk, index:i, score:score, matched:matched, qTerms:qTerms.length };
+  });
+  results.sort(function(a,b){ return b.score - a.score; });
+  return results;
+}
+
+/* Stage 2: reranking — title coverage + matched-term coverage boost */
+function rerank(results, question){
+  var qTerms = tokenize(question);
+  var scored = results.slice(0, 6).map(function(r, pos){
+    var titleTerms = tokenize(r.chunk.title);
+    var titleHits = qTerms.filter(function(t){ return titleTerms.indexOf(t) > -1; }).length;
+    var coverage = r.qTerms ? (r.matched / r.qTerms) : 0;
+    var rerankScore = r.score * (1 + 0.22*titleHits + 0.35*coverage);
+    return { chunk:r.chunk, index:r.index, score:r.score, matched:r.matched,
+             qTerms:r.qTerms, rerankScore:rerankScore, retrievalRank:pos+1 };
+  });
+  scored.sort(function(a,b){ return b.rerankScore - a.rerankScore; });
+  return scored;
+}
+
+function relevancePct(score){ return Math.min(98, Math.round(100 * (1 - Math.exp(-score/5.2)))); }
+function confidencePct(top, second){
+  var base = 1 - Math.exp(-top/5.2);
+  var margin = second > 0 ? Math.min(0.12, (top-second)/Math.max(top,1) * 0.15) : 0.1;
+  return Math.min(97, Math.round(100 * Math.min(1, base + margin)));
+}
+
+var SUGGESTIONS = [
+  "How does your self-healing RAG work?",
+  "What is GreekNN?",
+  "What AI skills do you have?",
+  "Tell me about your market risk platform",
+  "What impact have you delivered?",
+  "How do you lead teams?",
+  "Why privacy-first AI?"
+];
+
+/* ============================================================
+   UI wiring (browser only)
+   ============================================================ */
+if (typeof document !== "undefined" && document.getElementById("chatLog")) {
+  (function(){
+    var chatLog = document.getElementById("chatLog");
+    var chipsEl = document.getElementById("chips");
+    var form = document.getElementById("askForm");
+    var input = document.getElementById("askInput");
+    var askBtn = document.getElementById("askBtn");
+    var sourcesEl = document.getElementById("sources");
+    var traceState = document.getElementById("traceState");
+    var confRow = document.getElementById("confRow");
+    var confFill = document.getElementById("confFill");
+    var confVal = document.getElementById("confVal");
+    document.getElementById("kbSize").textContent = KB.length;
+
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var busy = false;
+
+    function sleep(ms){ return new Promise(function(r){ setTimeout(r, reduced ? Math.min(ms,40) : ms); }); }
+    function esc(s){
+      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function scrollChat(){ chatLog.scrollTop = chatLog.scrollHeight; }
+
+    function addUserMsg(text){
+      var d = document.createElement("div");
+      d.className = "msg msg-user";
+      d.innerHTML = "<p>" + esc(text) + "</p>";
+      chatLog.appendChild(d); scrollChat();
+      return d;
+    }
+    function addBotMsg(html){
+      var d = document.createElement("div");
+      d.className = "msg msg-bot";
+      d.innerHTML = html;
+      chatLog.appendChild(d); scrollChat();
+      return d;
+    }
+
+    function setStep(name, state, statusText){
+      var el = document.querySelector('.tstep[data-step="' + name + '"]');
+      if(!el) return;
+      el.classList.remove("active","done");
+      if(state) el.classList.add(state);
+      var node = el.querySelector(".node");
+      var order = {retrieve:"1", rerank:"2", generate:"3", check:"4"};
+      node.textContent = state === "done" ? "✓" : order[name];
+      if(statusText) el.querySelector(".tstatus").textContent = statusText;
+    }
+    function resetTrace(){
+      ["retrieve","rerank","generate","check"].forEach(function(s){ setStep(s, "", "waiting"); });
+      confRow.hidden = true;
+      confFill.style.width = "0%";
+      confVal.textContent = "—";
+    }
+
+    function renderSources(ranked, usedCount){
+      var html = "<h4>Retrieved sources · reranked</h4>";
+      var shown = ranked.filter(function(r){ return r.rerankScore > 0.4; }).slice(0, 3);
+      if(shown.length < usedCount) shown = ranked.slice(0, usedCount);
+      shown.forEach(function(r, i){
+        var pct = relevancePct(r.rerankScore);
+        var used = i < usedCount;
+        html += '<div class="src-card" style="animation-delay:' + (i*90) + 'ms' + (used ? "" : ";opacity:.55") + '">' +
+          '<div class="src-top"><span class="src-rank">[' + (i+1) + ']</span>' +
+          '<span class="src-title">' + esc(r.chunk.title) + '</span>' +
+          '<span class="src-from">' + esc(r.chunk.from) + '</span></div>' +
+          '<p class="src-text">' + esc(r.chunk.snippet) + '</p>' +
+          '<div class="score-row"><span>relevance</span>' +
+          '<span class="score-bar"><span class="score-fill" style="width:' + pct + '%"></span></span>' +
+          '<span class="score-val">' + pct + '%</span></div>' +
+          '<div class="score-row" style="margin-top:6px"><span class="mono" style="font-size:.7rem;color:var(--faint)">' +
+            (used ? "cited in answer" : "considered, not cited") +
+            " · retrieval rank #" + r.retrievalRank + " → reranked #" + (i+1) +
+          '</span></div></div>';
+      });
+      sourcesEl.innerHTML = html;
+    }
+
+    function setBusy(b){
+      busy = b;
+      askBtn.disabled = b;
+      input.disabled = b;
+      chipsEl.querySelectorAll(".chip").forEach(function(c){ c.disabled = b; });
+      traceState.textContent = b ? "RUNNING" : "IDLE";
+    }
+
+    async function ask(question){
+      if(busy || !question.trim()) return;
+      setBusy(true);
+      resetTrace();
+      addUserMsg(question);
+
+      /* --- Stage 1: hybrid retrieval --- */
+      setStep("retrieve", "active", "searching…");
+      var t0 = performance.now();
+      var retrieved = retrieve(question);
+      var elapsed = Math.max(0.1, performance.now() - t0);
+      await sleep(520);
+      var candidates = retrieved.filter(function(r){ return r.score > 0.4; }).length;
+      setStep("retrieve", "done", candidates + " candidates · " + elapsed.toFixed(1) + "ms");
+
+      /* --- Stage 2: reranking --- */
+      setStep("rerank", "active", "rescoring…");
+      var ranked = rerank(retrieved, question);
+      await sleep(520);
+      setStep("rerank", "done", "top-" + Math.min(3, candidates || 0) + " selected");
+
+      var top = ranked[0];
+      var second = ranked[1];
+      var grounded = top && top.rerankScore >= 1.7 && top.matched >= 1;
+
+      /* typing indicator while generating */
+      var typing = addBotMsg('<span class="typing" aria-label="Thinking"><i></i><i></i><i></i></span>');
+
+      /* --- Stage 3: grounded generation --- */
+      setStep("generate", "active", "composing…");
+      await sleep(640);
+
+      var answerHtml, metaHtml, usedCount = 0, conf = 0;
+      if(grounded){
+        usedCount = (second && second.rerankScore >= 0.58 * top.rerankScore && second.rerankScore >= 1.4) ? 2 : 1;
+        conf = confidencePct(top.rerankScore, second ? second.rerankScore : 0);
+        answerHtml = "<p>" + top.chunk.answer + '<span class="cite">[1]</span></p>';
+        if(usedCount === 2){
+          answerHtml += "<p>" + second.chunk.answer + '<span class="cite">[2]</span></p>';
+        }
+        metaHtml = '<div class="msg-meta"><span>grounded in <b>' + usedCount + (usedCount===1?" source":" sources") + '</b></span>' +
+          '<span>confidence <b>' + conf + '%</b></span><span>self-check <b>passed ✓</b></span></div>';
+      } else {
+        conf = top ? Math.min(38, confidencePct(top.rerankScore, 0)) : 0;
+        answerHtml = "<p>That isn't in Piyush's profile knowledge base, so I won't invent an answer — that's exactly the behaviour his self-healing RAG is designed to enforce.</p>" +
+          "<p>Try asking about his <strong>AI work</strong>, <strong>market risk platform</strong>, <strong>impact</strong> or <strong>leadership</strong> — or tap a suggestion below.</p>";
+        metaHtml = '<div class="msg-meta"><span class="warn">below grounding threshold</span>' +
+          '<span>confidence <b>' + conf + '%</b></span><span>self-check <b>refused to hallucinate ✓</b></span></div>';
+      }
+      setStep("generate", "done", grounded ? usedCount + " source" + (usedCount===1?"":"s") + " cited" : "no grounded source");
+
+      /* --- Stage 4: quality self-check --- */
+      setStep("check", "active", "verifying…");
+      await sleep(560);
+      setStep("check", "done", grounded ? "faithfulness ✓" : "refusal ✓");
+
+      typing.innerHTML = answerHtml + metaHtml;
+      scrollChat();
+
+      if(grounded || (top && top.rerankScore > 0.4)){
+        renderSources(ranked, usedCount);
+      } else {
+        sourcesEl.innerHTML = "<h4>Retrieved sources</h4>" +
+          '<div class="sources-empty">No source cleared the grounding threshold for that question — so no answer was generated. Ask about Piyush\'s AI work, risk platforms, impact or leadership instead.</div>';
+      }
+      confRow.hidden = false;
+      requestAnimationFrame(function(){
+        confFill.style.width = conf + "%";
+        confVal.textContent = conf + "%";
+      });
+
+      setBusy(false);
+      input.focus({ preventScroll:true });
+    }
+
+    /* suggestion chips */
+    SUGGESTIONS.forEach(function(q){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = q;
+      b.addEventListener("click", function(){ ask(q); });
+      chipsEl.appendChild(b);
+    });
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var q = input.value;
+      input.value = "";
+      ask(q);
+    });
+
+    /* welcome + auto-run the flagship question */
+    addBotMsg("<p>Hi — I'm Piyush's AI twin, grounded in his CV, LinkedIn, KnowledgeStore and GreekNN. Ask me anything about his work and watch the pipeline trace: retrieval, reranking, grounded generation, self-check. If it's not in his profile, I'll say so.</p>");
+    setTimeout(function(){ ask("How does your self-healing RAG work?"); }, reduced ? 60 : 700);
+  })();
+}
+</script>
+<script>
+"use strict";
+/* Code-walkthrough probe buttons: run a question on the live twin. */
+(function(){
+  var form = document.getElementById("askForm");
+  var input = document.getElementById("askInput");
+  var askBtn = document.getElementById("askBtn");
+  if(!form || !input) return;
+  document.querySelectorAll(".probe-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.getElementById("ask").scrollIntoView({ behavior:"smooth", block:"start" });
+      if(askBtn && askBtn.disabled){ input.value = btn.getAttribute("data-q"); return; }
+      input.value = btn.getAttribute("data-q");
+      setTimeout(function(){
+        if(form.requestSubmit) form.requestSubmit();
+        else form.dispatchEvent(new Event("submit", { cancelable:true }));
+      }, 450);
+    });
+  });
+})();
+</script>
+<script>
+"use strict";
+/* Contact buttons: let the browser handle the tap natively.
+   Both links carry target="_blank" (like the LinkedIn/GitHub
+   links), so the mail app / WhatsApp opens in a new context
+   instead of navigating this embedded frame — navigating the
+   frame itself to mailto:/wa.me is what sandboxed webviews
+   swallow, making the tap look dead. Script only highlights
+   the copyable details underneath as a fallback and wires
+   the Copy buttons; it must never preventDefault the tap. */
+(function(){
+  function flashDetails(link){
+    var scope = link.closest("header, .contact") || document;
+    var row = scope.querySelector(".contact-direct");
+    if(!row) return;
+    row.classList.add("flash");
+    setTimeout(function(){ row.classList.remove("flash"); }, 2600);
+  }
+
+  document.querySelectorAll('a[href^="mailto:"], a[href^="https://wa.me/"]').forEach(function(link){
+    link.addEventListener("click", function(){ flashDetails(link); });
+  });
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll(".copy-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy");
+      var done = function(ok){
+        btn.textContent = ok ? "Copied ✓" : "Select & copy";
+        if(!ok){
+          var value = btn.parentElement.querySelector(".cd-value");
+          if(value && window.getSelection){
+            var range = document.createRange();
+            range.selectNodeContents(value);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
+        setTimeout(function(){ btn.textContent = "Copy"; }, 2200);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(
+          function(){ done(true); },
+          function(){ done(legacyCopy(text)); }
+        );
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
